@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>લાઈવ ભૂમિતિ પ્રમેય લેબ (ધોરણ 10 સુધી) - ગણિતની જાદુઈ દુનિયા</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f8fafc;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --heading-color: #1e3a8a;
+            --border-color: #e2e8f0;
+            --shadow-md: 0 10px 25px -3px rgba(124, 58, 237, 0.12);
+        }
+        body.dark-mode {
+            --bg-color: #060913;
+            --container-bg: #0b1120;
+            --card-bg: #111a2e;
+            --inner-box: #17223b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #93c5fd;
+            --border-color: #1e293b;
+            --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.6);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 14px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 1240px;
+            background: var(--container-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 6px; }
+            .wrapper { padding: 12px; border-radius: 16px; gap: 14px; }
+        }
+
+        /* ટોપ બાર */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            padding: 8px 14px;
+            border-radius: 30px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { border-color: #ec4899; }
+        .page-title {
+            font-size: 21px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* કલરફૂલ ટેબ બાર */
+        .tabs-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+        .tab-btn {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover { border-color: #8b5cf6; transform: translateY(-1px); }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+        }
+
+        .tab-panel { display: none; flex-direction: column; gap: 18px; animation: fadeIn 0.3s ease; }
+        .tab-panel.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ગ્રિડ અને કાર્ડ્સ */
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 900px) { .labs-grid { grid-template-columns: 1fr; } }
+
+        .lab-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .lab-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 5px;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);
+        }
+        .lab-card h3 {
+            font-size: 16.5px;
+            font-weight: 900;
+            color: var(--heading-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .stage {
+            background: var(--inner-box);
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            min-height: 235px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 8px;
+        }
+        .stage svg { width: 100%; height: 100%; max-height: 245px; max-width: 440px; }
+
+        .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
+        .pill-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .pill-btn:hover { border-color: #ec4899; }
+        .pill-btn.active { background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; border-color: transparent; }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--inner-box);
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            font-size: 13px;
+            font-weight: 800;
+            flex-wrap: wrap;
+        }
+        .slider-row input[type="range"] { flex: 1; min-width: 90px; accent-color: #ec4899; cursor: pointer; }
+        .val-chip {
+            background: rgba(236, 72, 153, 0.14);
+            color: #db2777;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 900;
+            min-width: 50px;
+            text-align: center;
+        }
+        body.dark-mode .val-chip { color: #f9a8d4; }
+
+        .formula-box {
+            background: var(--inner-box);
+            border-left: 5px solid #ec4899;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+        .formula-highlight {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(139, 92, 246, 0.14);
+            color: #7c3aed;
+            font-weight: 900;
+            font-size: 14px;
+        }
+        body.dark-mode .formula-highlight { color: #d8b4fe; }
+
+        .tet-tip {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1.5px solid rgba(16, 185, 129, 0.45);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.55;
+        }
+
+        text { font-family: 'Noto Sans Gujarati', sans-serif; font-weight: 800; }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-top: 10px;
+            border-top: 2px dashed var(--border-color);
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header class="top-bar">
+        <a href="index.html" class="nav-btn"><i class="fa-solid fa-arrow-left"></i> હોમ પેજ</a>
+        <div class="page-title"><i class="fa-solid fa-compass-drafting"></i> લાઈવ ભૂમિતિ પ્રમેય લેબ (ધોરણ 10 સુધી)</div>
+        <div class="top-actions">
+            <a href="shapes.html" class="nav-btn"><i class="fa-solid fa-shapes"></i> આકૃતિઓ</a>
+            <button class="nav-btn" onclick="switchTheme()">
+                <i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeText">ડાર્ક મોડ</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ૫ કલરફૂલ ટેબ્સ -->
+    <nav class="tabs-bar">
+        <button class="tab-btn active" onclick="openTab('tabAngles', this)"><i class="fa-solid fa-angles-right"></i> ૧. ખૂણા &amp; સમાંતર રેખાઓ</button>
+        <button class="tab-btn" onclick="openTab('tabTriangles', this)"><i class="fa-solid fa-play fa-rotate-270"></i> ૨. ત્રિકોણ &amp; થેલ્સ પ્રમેય</button>
+        <button class="tab-btn" onclick="openTab('tabCircles', this)"><i class="fa-regular fa-circle"></i> ૩. વર્તુળના પ્રમેયો</button>
+        <button class="tab-btn" onclick="openTab('tabPolygons', this)"><i class="fa-solid fa-draw-polygon"></i> ૪. બહુકોણ &amp; વિકર્ણો</button>
+        <button class="tab-btn" onclick="openTab('tabCoordTrig', this)"><i class="fa-solid fa-wave-square"></i> ૫. યામ ભૂમિતિ &amp; ત્રિકોણમિતિ</button>
+    </nav>
+
+    <!-- ==================== ટેબ ૧: ખૂણા & સમાંતર રેખાઓ ==================== -->
+    <section id="tabAngles" class="tab-panel active">
+        <div class="labs-grid">
+            <!-- ૧.૧ સમાંતર રેખા અને છેદિકા -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-equals" style="color:#ec4899;"></i> ૧. સમાંતર રેખા &amp; છેદિકા (X, F, Z નો જાદુ!)</h3>
+                <div class="pill-group" id="parModeBtns">
+                    <button class="pill-btn active" onclick="setParMode('F', this)">અનુકોણ (F-આકાર)</button>
+                    <button class="pill-btn" onclick="setParMode('Z', this)">યુગ્મકોણ (Z-આકાર)</button>
+                    <button class="pill-btn" onclick="setParMode('X', this)">અભિકોણ (X-આકાર)</button>
+                    <button class="pill-btn" onclick="setParMode('C', this)">અંતઃકોણ (C = 180°)</button>
+                </div>
+                <div class="slider-row">
+                    <span>ખૂણો બદલો:</span>
+                    <input type="range" id="parAng" min="35" max="145" value="65" oninput="updateParallel()">
+                    <span class="val-chip" id="parAngVal">65°</span>
+                </div>
+                <div class="stage"><svg id="parSvg" viewBox="0 0 360 215"></svg></div>
+                <div class="formula-box" id="parInfo"></div>
+            </article>
+
+            <!-- ૧.૨ કોટિકોણ & પૂરકકોણ -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-chart-pie" style="color:#8b5cf6;"></i> ૨. કોટિકોણ (90°) &amp; પૂરકકોણ (180°)</h3>
+                <div class="pill-group" id="compBtns">
+                    <button class="pill-btn active" onclick="setCompMode(90, this)">કોટિકોણ (સરવાળો 90°)</button>
+                    <button class="pill-btn" onclick="setCompMode(180, this)">પૂરકકોણ (સરવાળો 180°)</button>
+                </div>
+                <div class="slider-row">
+                    <span>ખૂણો A:</span>
+                    <input type="range" id="compAng" min="10" max="80" value="35" oninput="updateComp()">
+                    <span class="val-chip" id="compAngVal">35°</span>
+                </div>
+                <div class="stage"><svg id="compSvg" viewBox="0 0 360 215"></svg></div>
+                <div class="formula-box" id="compInfo"></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== ટેબ ૨: ત્રિકોણના પ્રમેયો ==================== -->
+    <section id="tabTriangles" class="tab-panel">
+        <div class="labs-grid">
+            <!-- ૨.૧ ત્રિકોણના ખૂણા & બહિષ્કોણ -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-mountain" style="color:#f59e0b;"></i> ૧. ત્રિકોણ (180°) &amp; બહિષ્કોણનો પ્રમેય</h3>
+                <div class="slider-row">
+                    <span>∠A:</span>
+                    <input type="range" id="triA" min="25" max="95" value="55" oninput="updateTriAngles()">
+                    <span class="val-chip" id="triAVal">55°</span>
+                    <span>∠B:</span>
+                    <input type="range" id="triB" min="25" max="95" value="65" oninput="updateTriAngles()">
+                    <span class="val-chip" id="triBVal">65°</span>
+                </div>
+                <div class="stage"><svg id="triAngSvg" viewBox="0 0 380 215"></svg></div>
+                <div class="formula-box" id="triAngInfo"></div>
+            </article>
+
+            <!-- ૨.૨ પાયથાગોરસ / બૌધાયન પ્રમેય -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-square-root-variable" style="color:#10b981;"></i> ૨. પાયથાગોરસ (બૌધાયન) પ્રમેય: a² + b² = c²</h3>
+                <div class="pill-group">
+                    <button class="pill-btn" onclick="setPyth(3,4)">(3, 4, 5)</button>
+                    <button class="pill-btn" onclick="setPyth(6,8)">(6, 8, 10)</button>
+                    <button class="pill-btn" onclick="setPyth(5,12)">(5, 12, 13)</button>
+                </div>
+                <div class="slider-row">
+                    <span>a:</span>
+                    <input type="range" id="pyA" min="3" max="10" value="3" oninput="updatePyth()">
+                    <span class="val-chip" id="pyAVal">3</span>
+                    <span>b:</span>
+                    <input type="range" id="pyB" min="3" max="12" value="4" oninput="updatePyth()">
+                    <span class="val-chip" id="pyBVal">4</span>
+                </div>
+                <div class="stage"><svg id="pythSvg" viewBox="0 0 360 225"></svg></div>
+                <div class="formula-box" id="pythInfo"></div>
+            </article>
+
+            <!-- ૨.૩ થેલ્સનો પ્રમેય (BPT - ધોરણ 10) -->
+            <article class="lab-card" style="grid-column: 1 / -1;">
+                <h3><i class="fa-solid fa-arrows-up-down" style="color:#2563eb;"></i> ૩. થેલ્સનો પ્રમેય (BPT — ધોરણ 10 નો સૌથી IMP પ્રમેય!)</h3>
+                <div class="slider-row">
+                    <span>સમાંતર રેખા DE ને ઉપર-નીચે ખસેડો:</span>
+                    <input type="range" id="bptPos" min="20" max="80" value="40" oninput="updateBPT()">
+                    <span class="val-chip" id="bptPosVal">40%</span>
+                </div>
+                <div class="labs-grid" style="align-items:center;">
+                    <div class="stage"><svg id="bptSvg" viewBox="0 0 360 220"></svg></div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <div class="formula-box" id="bptInfo"></div>
+                        <div class="tet-tip">
+                            <i class="fa-solid fa-star" style="color:#10b981;"></i> <strong>સરળ સમજ:</strong> ત્રિકોણની કોઈ એક બાજુ (BC) ને સમાંતર રેખા (DE) દોરીએ, તો તે બાકીની બે બાજુઓના <strong>એકસરખા પ્રમાણમાં</strong> ભાગ પાડે છે!
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== ટેબ ૩: વર્તુળના પ્રમેયો ==================== -->
+    <section id="tabCircles" class="tab-panel">
+        <div class="labs-grid">
+            <!-- ૩.૧ કેન્દ્રનો ખૂણો બમણો & અર્ધવર્તુળમાં 90° -->
+            <article class="lab-card">
+                <h3><i class="fa-regular fa-circle-dot" style="color:#ec4899;"></i> ૧. કેન્દ્રનો ખૂણો બમણો &amp; અર્ધવર્તુળમાં 90°</h3>
+                <div class="pill-group" id="cirModeBtns">
+                    <button class="pill-btn active" onclick="setCirMode('center', this)">કેન્દ્રનો ખૂણો = 2 × પરિઘ</button>
+                    <button class="pill-btn" onclick="setCirMode('semi', this)">અર્ધવર્તુળમાં હંમેશા 90°</button>
+                </div>
+                <div class="slider-row">
+                    <span>બિંદુ P ફેરવો:</span>
+                    <input type="range" id="cirP" min="-150" max="-30" value="-90" oninput="updateCircle1()">
+                    <span class="val-chip" id="cirPVal">P</span>
+                </div>
+                <div class="stage"><svg id="cir1Svg" viewBox="0 0 320 225"></svg></div>
+                <div class="formula-box" id="cir1Info"></div>
+            </article>
+
+            <!-- ૩.૨ ચક્રીય ચતુષ્કોણ -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-diamond" style="color:#8b5cf6;"></i> ૨. ચક્રીય ચતુષ્કોણ (સામસામેના ખૂણા = 180°)</h3>
+                <div class="slider-row">
+                    <span>∠A બદલો:</span>
+                    <input type="range" id="cycA" min="50" max="130" value="80" oninput="updateCyclic()">
+                    <span class="val-chip" id="cycAVal">80°</span>
+                </div>
+                <div class="stage"><svg id="cycSvg" viewBox="0 0 320 225"></svg></div>
+                <div class="formula-box" id="cycInfo"></div>
+            </article>
+
+            <!-- ૩.૩ સ્પર્શક પ્રમેય (ધોરણ 10) -->
+            <article class="lab-card" style="grid-column: 1 / -1;">
+                <h3><i class="fa-solid fa-vector-square" style="color:#10b981;"></i> ૩. વર્તુળના સ્પર્શકનો પ્રમેય (ધોરણ 10 — PA = PB &amp; 90°)</h3>
+                <div class="slider-row">
+                    <span>બહારના બિંદુ P ને દૂર-નજીક ખસેડો:</span>
+                    <input type="range" id="tanDist" min="110" max="185" value="145" oninput="updateTangent()">
+                    <span class="val-chip" id="tanDistVal">OP</span>
+                </div>
+                <div class="labs-grid" style="align-items:center;">
+                    <div class="stage"><svg id="tanSvg" viewBox="0 0 380 215"></svg></div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <div class="formula-box" id="tanInfo"></div>
+                        <div class="tet-tip">
+                            <i class="fa-solid fa-lightbulb" style="color:#10b981;"></i> <strong>ધોરણ 10 &amp; TET ખાસ:</strong> (૧) ત્રિજ્યા હંમેશા સ્પર્શકને લંબ ($90^\circ$) હોય. (૨) બહારના બિંદુમાંથી દોરેલા બંને સ્પર્શકોની લંબાઈ હંમેશા <strong>સરખી ($PA = PB$)</strong> જ હોય!
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== ટેબ ૪: બહુકોણ & વિકર્ણો ==================== -->
+    <section id="tabPolygons" class="tab-panel">
+        <article class="lab-card">
+            <h3><i class="fa-solid fa-draw-polygon" style="color:#f59e0b;"></i> બહુકોણ &amp; વિકર્ણોની જાદુઈ લેબ (બાજુઓ વધારીને જુઓ!)</h3>
+            <div class="slider-row">
+                <span>બાજુઓની સંખ્યા (n):</span>
+                <input type="range" id="polyN" min="3" max="10" value="5" oninput="updatePolygon()">
+                <span class="val-chip" id="polyNVal">5 (પંચકોણ)</span>
+            </div>
+            <div class="labs-grid" style="align-items:center;">
+                <div class="stage"><svg id="polySvg" viewBox="0 0 320 240"></svg></div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div class="formula-box" id="polyInfo"></div>
+                    <div class="tet-tip">
+                        <i class="fa-solid fa-bolt" style="color:#10b981;"></i> <strong>જાદુઈ નિયમ:</strong> ત્રિકોણ હોય કે દસકોણ — કોઈ પણ બહુકોણના <strong>બહારના બધા ખૂણાનો સરવાળો હંમેશા 360°</strong> જ થાય!
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- ==================== ટેબ ૫: યામ ભૂમિતિ & ત્રિકોણમિતિ ==================== -->
+    <section id="tabCoordTrig" class="tab-panel">
+        <div class="labs-grid">
+            <!-- ૫.૧ યામ ભૂમિતિ (અંતર સૂત્ર) -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-border-none" style="color:#2563eb;"></i> ૧. યામ ભૂમિતિ: અંતર સૂત્ર &amp; મધ્યબિંદુ</h3>
+                <div class="slider-row">
+                    <span>બિંદુ B(x₂, y₂): x₂</span>
+                    <input type="range" id="cx2" min="2" max="8" value="6" oninput="updateCoord()">
+                    <span class="val-chip" id="cx2Val">6</span>
+                    <span>y₂</span>
+                    <input type="range" id="cy2" min="2" max="7" value="5" oninput="updateCoord()">
+                    <span class="val-chip" id="cy2Val">5</span>
+                </div>
+                <div class="stage"><svg id="coordSvg" viewBox="0 0 340 220"></svg></div>
+                <div class="formula-box" id="coordInfo"></div>
+            </article>
+
+            <!-- ૫.૨ ત્રિકોણમિતિ (ધોરણ 10) -->
+            <article class="lab-card">
+                <h3><i class="fa-solid fa-wave-square" style="color:#ec4899;"></i> ૨. ત્રિકોણમિતિ: સા.બા., પા.બા. &amp; કર્ણનો જાદુ</h3>
+                <div class="pill-group">
+                    <button class="pill-btn" onclick="setTrig(30)">30°</button>
+                    <button class="pill-btn" onclick="setTrig(45)">45°</button>
+                    <button class="pill-btn" onclick="setTrig(60)">60°</button>
+                </div>
+                <div class="slider-row">
+                    <span>ખૂણો θ:</span>
+                    <input type="range" id="trigAng" min="15" max="75" value="30" oninput="updateTrig()">
+                    <span class="val-chip" id="trigAngVal">30°</span>
+                </div>
+                <div class="stage"><svg id="trigSvg" viewBox="0 0 360 215"></svg></div>
+                <div class="formula-box" id="trigInfo"></div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer-note">
+        Design &amp; Development: <strong>Nitesh Baria Web Developer</strong> | લાઈવ ભૂમિતિ પ્રમેય લેબ (ધોરણ 10 સુધી)
+    </footer>
+</div>
+
+<script>
+/* ================= થીમ & ટેબ ================= */
+function switchTheme() {
+    const isDark = document.body.classList.toggle("dark-mode");
+    localStorage.setItem("magic_maths_theme", isDark ? "dark" : "light");
+    document.getElementById("themeIcon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    document.getElementById("themeText").innerText = isDark ? "લાઈટ મોડ" : "ડાર્ક મોડ";
+}
+function openTab(id, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) btn.classList.add("active");
+}
+function setActivePill(cid, btn) {
+    document.querySelectorAll(`#${cid} .pill-btn`).forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+}
+
+/* ================= ૧.૧ સમાંતર રેખા & છેદિકા ================= */
+let parMode = "F";
+function setParMode(m, btn) { parMode = m; setActivePill("parModeBtns", btn); updateParallel(); }
+
+function updateParallel() {
+    const ang = parseInt(document.getElementById("parAng").value, 10);
+    const sup = 180 - ang;
+    document.getElementById("parAngVal").innerText = ang + "°";
+
+    const rad = ang * Math.PI / 180;
+    const dx = 95 / Math.tan(rad);
+    const cx = 180, y1 = 68, y2 = 152;
+    const ix1 = cx + dx * 0.45, ix2 = cx - dx * 0.45;
+    const tx1 = cx + dx * 1.15, tx2 = cx - dx * 1.15;
+
+    let badges = "", msg = "";
+    if (parMode === "F") {
+        badges = `<circle cx="${ix1 + 18}" cy="${y1 - 16}" r="16" fill="#ec4899" fill-opacity="0.28" stroke="#ec4899" stroke-width="2.5"/>
+                  <text x="${ix1 + 18}" y="${y1 - 12}" text-anchor="middle" fill="#be185d" font-size="11">${ang}°</text>
+                  <circle cx="${ix2 + 18}" cy="${y2 - 16}" r="16" fill="#ec4899" fill-opacity="0.28" stroke="#ec4899" stroke-width="2.5"/>
+                  <text x="${ix2 + 18}" y="${y2 - 12}" text-anchor="middle" fill="#be185d" font-size="11">${ang}°</text>`;
+        msg = `<strong>અનુકોણ (F-આકાર):</strong> સમાંતર રેખાઓમાં અનુકોણ હંમેશા <strong>સરખા</strong> હોય!<br><span class="formula-highlight">બંને ગુલાબી ખૂણા = ${ang}° = ${ang}° ✓</span>`;
+    } else if (parMode === "Z") {
+        badges = `<circle cx="${ix1 - 18}" cy="${y1 + 16}" r="16" fill="#8b5cf6" fill-opacity="0.28" stroke="#8b5cf6" stroke-width="2.5"/>
+                  <text x="${ix1 - 18}" y="${y1 + 20}" text-anchor="middle" fill="#6d28d9" font-size="11">${ang}°</text>
+                  <circle cx="${ix2 + 18}" cy="${y2 - 16}" r="16" fill="#8b5cf6" fill-opacity="0.28" stroke="#8b5cf6" stroke-width="2.5"/>
+                  <text x="${ix2 + 18}" y="${y2 - 12}" text-anchor="middle" fill="#6d28d9" font-size="11">${ang}°</text>`;
+        msg = `<strong>અંતઃયુગ્મકોણ (Z-આકાર):</strong> Z ના બંને ખૂણા હંમેશા <strong>સરખા</strong> હોય!<br><span class="formula-highlight">બંને જાંબલી ખૂણા = ${ang}° = ${ang}° ✓</span>`;
+    } else if (parMode === "X") {
+        badges = `<circle cx="${ix1 + 18}" cy="${y1 - 16}" r="16" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-width="2.5"/>
+                  <text x="${ix1 + 18}" y="${y1 - 12}" text-anchor="middle" fill="#b45309" font-size="11">${ang}°</text>
+                  <circle cx="${ix1 - 18}" cy="${y1 + 16}" r="16" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-width="2.5"/>
+                  <text x="${ix1 - 18}" y="${y1 + 20}" text-anchor="middle" fill="#b45309" font-size="11">${ang}°</text>`;
+        msg = `<strong>અભિકોણ (X-આકાર):</strong> સામસામેના ખૂણા હંમેશા <strong>સરખા</strong> હોય!<br><span class="formula-highlight">સામસામેના બંને ખૂણા = ${ang}° = ${ang}° ✓</span>`;
+    } else {
+        badges = `<circle cx="${ix1 + 18}" cy="${y1 + 16}" r="16" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="2.5"/>
+                  <text x="${ix1 + 18}" y="${y1 + 20}" text-anchor="middle" fill="#047857" font-size="11">${sup}°</text>
+                  <circle cx="${ix2 + 18}" cy="${y2 - 16}" r="16" fill="#2563eb" fill-opacity="0.28" stroke="#2563eb" stroke-width="2.5"/>
+                  <text x="${ix2 + 18}" y="${y2 - 12}" text-anchor="middle" fill="#1d4ed8" font-size="11">${ang}°</text>`;
+        msg = `<strong>એક જ બાજુના અંતઃકોણ (C-આકાર):</strong> બંનેનો સરવાળો હંમેશા <strong>180°</strong> થાય!<br><span class="formula-highlight">${sup}° + ${ang}° = 180° ✓</span>`;
+    }
+
+    document.getElementById("parSvg").innerHTML = `
+        <line x1="30" y1="${y1}" x2="330" y2="${y1}" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <line x1="30" y1="${y2}" x2="330" y2="${y2}" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <line x1="${tx1}" y1="15" x2="${tx2}" y2="200" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="336" y="${y1+4}" fill="#2563eb" font-size="13">l</text>
+        <text x="336" y="${y2+4}" fill="#2563eb" font-size="13">m</text>
+        ${badges}
+    `;
+    document.getElementById("parInfo").innerHTML = msg;
+}
+
+/* ================= ૧.૨ કોટિકોણ & પૂરકકોણ ================= */
+let compTotal = 90;
+function setCompMode(tot, btn) {
+    compTotal = tot;
+    setActivePill("compBtns", btn);
+    const sl = document.getElementById("compAng");
+    sl.max = tot - 10;
+    if (parseInt(sl.value, 10) >= tot) sl.value = tot / 2;
+    updateComp();
+}
+
+function updateComp() {
+    const a = parseInt(document.getElementById("compAng").value, 10);
+    const b = compTotal - a;
+    document.getElementById("compAngVal").innerText = a + "°";
+
+    const cx = compTotal === 90 ? 110 : 180, cy = 175, r = 115;
+    const rad = a * Math.PI / 180;
+    const mx = cx + r * Math.cos(rad), my = cy - r * Math.sin(rad);
+    const endX = compTotal === 90 ? cx : cx - r;
+    const endY = compTotal === 90 ? cy - r : cy;
+
+    document.getElementById("compSvg").innerHTML = `
+        <path d="M ${cx} ${cy} L ${cx+r} ${cy} A ${r} ${r} 0 0 0 ${mx} ${my} Z" fill="rgba(236,72,153,0.28)" stroke="#ec4899" stroke-width="2.5"/>
+        <path d="M ${cx} ${cy} L ${mx} ${my} A ${r} ${r} 0 0 0 ${endX} ${endY} Z" fill="rgba(59,130,246,0.25)" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${cx+r+10}" y2="${cy}" stroke="#0f172a" stroke-width="3"/>
+        <line x1="${cx}" y1="${cy}" x2="${endX}" y2="${endY}" stroke="#0f172a" stroke-width="3"/>
+        <line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="#ec4899" stroke-width="3.5"/>
+        <text x="${cx + 62*Math.cos(rad/2)}" y="${cy - 62*Math.sin(rad/2)}" fill="#be185d" font-size="14">${a}°</text>
+        <text x="${cx + 62*Math.cos((rad + (compTotal*Math.PI/180))/2)}" y="${cy - 62*Math.sin((rad + (compTotal*Math.PI/180))/2)}" fill="#1d4ed8" font-size="14">${b}°</text>
+    `;
+    document.getElementById("compInfo").innerHTML = `
+        <strong>${compTotal === 90 ? "કોટિકોણની જોડી" : "પૂરકકોણની જોડી"}:</strong> ${a}° નો ${compTotal === 90 ? "કોટિકોણ" : "પૂરકકોણ"} = ${compTotal}° - ${a}° = <strong>${b}°</strong><br>
+        <span class="formula-highlight">∠A (${a}°) + ∠B (${b}°) = ${compTotal}° ✓</span>
+    `;
+}
+
+/* ================= ૨.૧ ત્રિકોણ & બહિષ્કોણ ================= */
+function updateTriAngles() {
+    let A = parseInt(document.getElementById("triA").value, 10);
+    let B = parseInt(document.getElementById("triB").value, 10);
+    if (A + B > 155) { B = 155 - A; document.getElementById("triB").value = B; }
+    const C = 180 - A - B;
+    const ext = A + B;
+
+    document.getElementById("triAVal").innerText = A + "°";
+    document.getElementById("triBVal").innerText = B + "°";
+
+    const bx = 55, by = 175, cx = 245, cy = 175;
+    const radB = B * Math.PI / 180, radC = C * Math.PI / 180;
+    const base = cx - bx;
+    const ax = bx + base * Math.sin(radC) * Math.cos(radB) / Math.sin(radB + radC);
+    const ay = by - base * Math.sin(radC) * Math.sin(radB) / Math.sin(radB + radC);
+
+    document.getElementById("triAngSvg").innerHTML = `
+        <polygon points="${bx},${by} ${cx},${cy} ${ax},${Math.max(24, ay)}" fill="rgba(245,158,11,0.2)" stroke="#d97706" stroke-width="3.5"/>
+        <line x1="${cx}" y1="${cy}" x2="350" y2="${cy}" stroke="#ec4899" stroke-width="3.5" stroke-dasharray="6,4"/>
+        <circle cx="${cx+22}" cy="${cy-18}" r="18" fill="rgba(236,72,153,0.22)" stroke="#ec4899" stroke-width="2"/>
+        <text x="${cx+22}" y="${cy-14}" text-anchor="middle" fill="#be185d" font-size="12">${ext}°</text>
+        <text x="${ax}" y="${Math.max(24, ay) - 8}" text-anchor="middle" fill="#2563eb" font-size="13">A (${A}°)</text>
+        <text x="${bx - 12}" y="${by + 18}" fill="#10b981" font-size="13">B (${B}°)</text>
+        <text x="${cx - 26}" y="${cy - 8}" fill="#d97706" font-size="12">C (${C}°)</text>
+    `;
+    document.getElementById("triAngInfo").innerHTML = `
+        અંદરના ખૂણા: ${A}° + ${B}° + ${C}° = <strong>180°</strong><br>
+        <span class="formula-highlight">બહિષ્કોણ = ∠A (${A}°) + ∠B (${B}°) = ${ext}° ✓</span>
+    `;
+}
+
+/* ================= ૨.૨ પાયથાગોરસ પ્રમેય ================= */
+function setPyth(a, b) {
+    document.getElementById("pyA").value = a;
+    document.getElementById("pyB").value = b;
+    updatePyth();
+}
+function updatePyth() {
+    const a = parseInt(document.getElementById("pyA").value, 10);
+    const b = parseInt(document.getElementById("pyB").value, 10);
+    const c = Math.sqrt(a*a + b*b);
+    document.getElementById("pyAVal").innerText = a;
+    document.getElementById("pyBVal").innerText = b;
+
+    const sc = 95 / Math.max(a, b);
+    const sa = a * sc, sb = b * sc;
+    const x0 = 135, y0 = 145;
+
+    document.getElementById("pythSvg").innerHTML = `
+        <!-- a² (ડાબું ચોરસ) -->
+        <rect x="${x0 - sa}" y="${y0 - sa}" width="${sa}" height="${sa}" fill="rgba(236,72,153,0.28)" stroke="#ec4899" stroke-width="2"/>
+        <text x="${x0 - sa/2}" y="${y0 - sa/2 + 4}" text-anchor="middle" fill="#be185d" font-size="11">a²=${a*a}</text>
+        <!-- b² (નીચેનું ચોરસ) -->
+        <rect x="${x0}" y="${y0}" width="${sb}" height="${sb}" fill="rgba(59,130,246,0.28)" stroke="#2563eb" stroke-width="2"/>
+        <text x="${x0 + sb/2}" y="${y0 + sb/2 + 4}" text-anchor="middle" fill="#1d4ed8" font-size="11">b²=${b*b}</text>
+        <!-- કાટકોણ ત્રિકોણ -->
+        <polygon points="${x0},${y0} ${x0},${y0 - sa} ${x0 + sb},${y0}" fill="rgba(16,185,129,0.3)" stroke="#059669" stroke-width="3"/>
+        <rect x="${x0}" y="${y0 - 12}" width="12" height="12" fill="none" stroke="#059669" stroke-width="2"/>
+        <text x="${x0 + sb/2 + 12}" y="${y0 - sa/2 - 6}" fill="#059669" font-size="13">કર્ણ c = ${Number.isInteger(c) ? c : c.toFixed(2)}</text>
+    `;
+    document.getElementById("pythInfo").innerHTML = `
+        a² (${a*a}) + b² (${b*b}) = <strong>${a*a + b*b}</strong><br>
+        <span class="formula-highlight">કર્ણ c = √${a*a + b*b} = ${Number.isInteger(c) ? c : c.toFixed(2)} ✓</span>
+    `;
+}
+
+/* ================= ૨.૩ થેલ્સનો પ્રમેય (BPT) ================= */
+function updateBPT() {
+    const pct = parseInt(document.getElementById("bptPos").value, 10);
+    document.getElementById("bptPosVal").innerText = pct + "%";
+
+    const ax = 180, ay = 25, bx = 60, by = 195, cx = 300, cy = 195;
+    const t = pct / 100;
+    const dx = ax + (bx - ax) * t, dy = ay + (by - ay) * t;
+    const ex = ax + (cx - ax) * t, ey = ay + (cy - ay) * t;
+
+    const ad = (10 * t).toFixed(1), db = (10 * (1 - t)).toFixed(1);
+    const ae = (15 * t).toFixed(1), ec = (15 * (1 - t)).toFixed(1);
+    const ratio = (t / (1 - t)).toFixed(2);
+
+    document.getElementById("bptSvg").innerHTML = `
+        <polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="3.5"/>
+        <line x1="${dx}" y1="${dy}" x2="${ex}" y2="${ey}" stroke="#ec4899" stroke-width="4"/>
+        <circle cx="${dx}" cy="${dy}" r="5" fill="#ec4899"/><circle cx="${ex}" cy="${ey}" r="5" fill="#ec4899"/>
+        <text x="${ax}" y="${ay-8}" text-anchor="middle" fill="#1e3a8a" font-size="14">A</text>
+        <text x="${bx-14}" y="${by+5}" fill="#1e3a8a" font-size="14">B</text>
+        <text x="${cx+8}" y="${cy+5}" fill="#1e3a8a" font-size="14">C</text>
+        <text x="${dx-18}" y="${dy+4}" fill="#be185d" font-size="13">D</text>
+        <text x="${ex+8}" y="${ey+4}" fill="#be185d" font-size="13">E</text>
+        <text x="${(ax+dx)/2 - 22}" y="${(ay+dy)/2}" fill="#059669" font-size="11">AD=${ad}</text>
+        <text x="${(dx+bx)/2 - 24}" y="${(dy+by)/2}" fill="#d97706" font-size="11">DB=${db}</text>
+        <text x="${(ax+ex)/2 + 8}" y="${(ay+ey)/2}" fill="#059669" font-size="11">AE=${ae}</text>
+        <text x="${(ex+cx)/2 + 8}" y="${(ey+cy)/2}" fill="#d97706" font-size="11">EC=${ec}</text>
+    `;
+    document.getElementById("bptInfo").innerHTML = `
+        અહીં રેખા <strong>DE ∥ BC</strong> છે.<br>
+        AD / DB = ${ad} / ${db} = <strong>${ratio}</strong> &nbsp;|&nbsp; AE / EC = ${ae} / ${ec} = <strong>${ratio}</strong><br>
+        <span class="formula-highlight">સાબિત થયું: AD / DB = AE / EC = ${ratio} ✓</span>
+    `;
+}
+
+/* ================= ૩.૧ વર્તુળ: કેન્દ્રનો ખૂણો & અર્ધવર્તુળ ================= */
+let cirMode = "center";
+function setCirMode(m, btn) { cirMode = m; setActivePill("cirModeBtns", btn); updateCircle1(); }
+
+function updateCircle1() {
+    const pDeg = parseInt(document.getElementById("cirP").value, 10);
+    const cx = 160, cy = 115, r = 82;
+    const pRad = pDeg * Math.PI / 180;
+    const px = cx + r * Math.cos(pRad), py = cy + r * Math.sin(pRad);
+
+    let aDeg = cirMode === "semi" ? 180 : 140;
+    let bDeg = cirMode === "semi" ? 0 : 40;
+    const ax = cx + r * Math.cos(aDeg * Math.PI / 180), ay = cy + r * Math.sin(aDeg * Math.PI / 180);
+    const bx = cx + r * Math.cos(bDeg * Math.PI / 180), by = cy + r * Math.sin(bDeg * Math.PI / 180);
+
+    const centerAng = cirMode === "semi" ? 180 : 100;
+    const periAng = centerAng / 2;
+
+    document.getElementById("cir1Svg").innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(139,92,246,0.1)" stroke="#7c3aed" stroke-width="3.5"/>
+        <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+        <polygon points="${ax},${ay} ${px},${py} ${bx},${by}" fill="rgba(236,72,153,0.18)" stroke="#ec4899" stroke-width="3"/>
+        <polyline points="${ax},${ay} ${cx},${cy} ${bx},${by}" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="${cx}" cy="${cy}" r="5" fill="#2563eb"/>
+        <circle cx="${px}" cy="${py}" r="6" fill="#ec4899"/>
+        <text x="${px}" y="${py-10}" text-anchor="middle" fill="#be185d" font-size="13">P (${periAng}°)</text>
+        <text x="${cx}" y="${cy+18}" text-anchor="middle" fill="#1d4ed8" font-size="13">O (${centerAng}°)</text>
+        <text x="${ax-14}" y="${ay+6}" fill="#475569" font-size="12">A</text>
+        <text x="${bx+8}" y="${by+6}" fill="#475569" font-size="12">B</text>
+    `;
+    document.getElementById("cir1Info").innerHTML = cirMode === "semi"
+        ? `બિંદુ P ગમે ત્યાં ફેરવો, અર્ધવર્તુળમાં અંતર્ગત ખૂણો હંમેશા કાટખૂણો જ રહે!<br><span class="formula-highlight">∠APB = 180° ÷ 2 = 90° ✓</span>`
+        : `ચાપ AB એ કેન્દ્ર આગળ બનાવેલો ખૂણો પરિઘ પરના ખૂણા કરતાં બમણો હોય!<br><span class="formula-highlight">∠AOB (${centerAng}°) = 2 × ∠APB (${periAng}°) ✓</span>`;
+}
+
+/* ================= ૩.૨ ચક્રીય ચતુષ્કોણ ================= */
+function updateCyclic() {
+    const A = parseInt(document.getElementById("cycA").value, 10);
+    const C = 180 - A;
+    document.getElementById("cycAVal").innerText = A + "°";
+
+    const cx = 160, cy = 115, r = 82;
+    const pts = [
+        { x: cx - 58, y: cy - 58, lbl: `A (${A}°)` },
+        { x: cx + 65, y: cy - 50, lbl: `B (95°)` },
+        { x: cx + 52, y: cy + 63, lbl: `C (${C}°)` },
+        { x: cx - 68, y: cy + 46, lbl: `D (85°)` }
+    ];
+    document.getElementById("cycSvg").innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="3"/>
+        <polygon points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" fill="rgba(139,92,246,0.2)" stroke="#7c3aed" stroke-width="3"/>
+        ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#ec4899"/>`).join('')}
+        <text x="${pts[0].x-10}" y="${pts[0].y-8}" fill="#be185d" font-size="12">${pts[0].lbl}</text>
+        <text x="${pts[1].x+6}" y="${pts[1].y-6}" fill="#2563eb" font-size="12">${pts[1].lbl}</text>
+        <text x="${pts[2].x+6}" y="${pts[2].y+16}" fill="#be185d" font-size="12">${pts[2].lbl}</text>
+        <text x="${pts[3].x-24}" y="${pts[3].y+16}" fill="#2563eb" font-size="12">${pts[3].lbl}</text>
+    `;
+    document.getElementById("cycInfo").innerHTML = `
+        વર્તુળ પર ચારેય શિરોબિંદુ હોય તો સામસામેના ખૂણા પૂરક થાય!<br>
+        <span class="formula-highlight">∠A (${A}°) + ∠C (${C}°) = 180° &nbsp;|&nbsp; ∠B + ∠D = 180° ✓</span>
+    `;
+}
+
+/* ================= ૩.૩ સ્પર્શક પ્રમેય (ધોરણ 10) ================= */
+function updateTangent() {
+    const d = parseInt(document.getElementById("tanDist").value, 10);
+    const r = 60, cx = 115, cy = 108;
+    const px = cx + d, py = cy;
+    const tanLen = Math.sqrt(d*d - r*r);
+    const phi = Math.acos(r / d);
+    const ax = cx + r * Math.cos(phi), ay = cy - r * Math.sin(phi);
+    const bx = cx + r * Math.cos(phi), by = cy + r * Math.sin(phi);
+
+    document.getElementById("tanDistVal").innerText = (d/10).toFixed(1) + " cm";
+    document.getElementById("tanSvg").innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="3.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+        <line x1="${ax}" y1="${ay}" x2="${px}" y2="${py}" stroke="#ec4899" stroke-width="3.5"/>
+        <line x1="${bx}" y1="${by}" x2="${px}" y2="${py}" stroke="#ec4899" stroke-width="3.5"/>
+        <circle cx="${cx}" cy="${cy}" r="4.5" fill="#2563eb"/><circle cx="${px}" cy="${py}" r="5.5" fill="#ec4899"/>
+        <text x="${cx-16}" y="${cy+4}" fill="#1d4ed8" font-size="13">O</text>
+        <text x="${ax-4}" y="${ay-8}" fill="#059669" font-size="12">A (90°)</text>
+        <text x="${bx-4}" y="${by+16}" fill="#059669" font-size="12">B (90°)</text>
+        <text x="${px+8}" y="${py+4}" fill="#be185d" font-size="13">P</text>
+    `;
+    document.getElementById("tanInfo").innerHTML = `
+        ત્રિજ્યા r = 6.0 cm | અંતર OP = ${(d/10).toFixed(1)} cm<br>
+        <span class="formula-highlight">બંને સ્પર્શકો: PA = PB = ${(tanLen/10).toFixed(2)} cm ✓</span>
+    `;
+}
+
+/* ================= ૪. બહુકોણ & વિકર્ણો ================= */
+const POLY_NAMES = {3:"ત્રિકોણ",4:"ચતુષ્કોણ",5:"પંચકોણ",6:"ષટ્કોણ",7:"સપ્તકોણ",8:"અષ્ટકોણ",9:"નવકોણ",10:"દસકોણ"};
+function updatePolygon() {
+    const n = parseInt(document.getElementById("polyN").value, 10);
+    document.getElementById("polyNVal").innerText = `${n} (${POLY_NAMES[n]})`;
+
+    const cx = 160, cy = 120, r = 90;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+        const a = (-90 + (360 / n) * i) * Math.PI / 180;
+        pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+    }
+    let diags = "";
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 2; j < n; j++) {
+            if (i === 0 && j === n - 1) continue;
+            diags += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[j].x}" y2="${pts[j].y}" stroke="#ec4899" stroke-width="1.5" stroke-opacity="0.65"/>`;
+        }
+    }
+    const sumAng = (n - 2) * 180;
+    const eachAng = (sumAng / n).toFixed(1);
+    const diagCount = (n * (n - 3)) / 2;
+
+    document.getElementById("polySvg").innerHTML = `
+        <polygon points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="3.5"/>
+        ${diags}
+        ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#7c3aed"/>`).join('')}
+    `;
+    document.getElementById("polyInfo").innerHTML = `
+        <strong>${POLY_NAMES[n]} (n = ${n}):</strong> અંદરના ખૂણાનો સરવાળો = (${n}-2)×180° = <strong>${sumAng}°</strong><br>
+        નિયમિત બહુકોણનો દરેક ખૂણો = <strong>${eachAng}°</strong><br>
+        <span class="formula-highlight">કુલ વિકર્ણો = n(n-3)/2 = ${diagCount}</span>
+    `;
+}
+
+/* ================= ૫.૧ યામ ભૂમિતિ ================= */
+function updateCoord() {
+    const x1 = 1, y1 = 1;
+    const x2 = parseInt(document.getElementById("cx2").value, 10);
+    const y2 = parseInt(document.getElementById("cy2").value, 10);
+    document.getElementById("cx2Val").innerText = x2;
+    document.getElementById("cy2Val").innerText = y2;
+
+    const ox = 40, oy = 190, step = 28;
+    const px1 = ox + x1 * step, py1 = oy - y1 * step;
+    const px2 = ox + x2 * step, py2 = oy - y2 * step;
+
+    let grid = "";
+    for (let i = 0; i <= 9; i++) {
+        grid += `<line x1="${ox + i*step}" y1="15" x2="${ox + i*step}" y2="${oy}" stroke="#cbd5e1" stroke-width="1"/>`;
+    }
+    for (let j = 0; j <= 6; j++) {
+        grid += `<line x1="${ox}" y1="${oy - j*step}" x2="310" y2="${oy - j*step}" stroke="#cbd5e1" stroke-width="1"/>`;
+    }
+
+    const dx = x2 - x1, dy = y2 - y1;
+    const dist = Math.sqrt(dx*dx + dy*dy).toFixed(2);
+    const mx = ((x1 + x2) / 2).toFixed(1), my = ((y1 + y2) / 2).toFixed(1);
+
+    document.getElementById("coordSvg").innerHTML = `
+        ${grid}
+        <line x1="${ox}" y1="10" x2="${ox}" y2="${oy+10}" stroke="#334155" stroke-width="2.5"/>
+        <line x1="${ox-10}" y1="${oy}" x2="315" y2="${oy}" stroke="#334155" stroke-width="2.5"/>
+        <line x1="${px1}" y1="${py1}" x2="${px2}" y2="${py1}" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <line x1="${px2}" y1="${py1}" x2="${px2}" y2="${py2}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <line x1="${px1}" y1="${py1}" x2="${px2}" y2="${py2}" stroke="#ec4899" stroke-width="3.5"/>
+        <circle cx="${px1}" cy="${py1}" r="5" fill="#2563eb"/>
+        <circle cx="${px2}" cy="${py2}" r="5" fill="#ec4899"/>
+        <text x="${px1-8}" y="${py1+16}" fill="#1d4ed8" font-size="11">A(1,1)</text>
+        <text x="${px2+6}" y="${py2-4}" fill="#be185d" font-size="11">B(${x2},${y2})</text>
+    `;
+    document.getElementById("coordInfo").innerHTML = `
+        અંતર = √[(${x2}-1)² + (${y2}-1)²] = √(${dx*dx} + ${dy*dy}) = <strong>${dist}</strong><br>
+        <span class="formula-highlight">મધ્યબિંદુ M = (${mx}, ${my})</span>
+    `;
+}
+
+/* ================= ૫.૨ ત્રિકોણમિતિ (ધોરણ 10) ================= */
+function setTrig(val) { document.getElementById("trigAng").value = val; updateTrig(); }
+function updateTrig() {
+    const th = parseInt(document.getElementById("trigAng").value, 10);
+    document.getElementById("trigAngVal").innerText = th + "°";
+
+    const rad = th * Math.PI / 180;
+    const hyp = 165;
+    const adj = hyp * Math.cos(rad), opp = hyp * Math.sin(rad);
+    const x0 = 65, y0 = 175;
+
+    const sinV = Math.sin(rad), cosV = Math.cos(rad), tanV = Math.tan(rad);
+    document.getElementById("trigSvg").innerHTML = `
+        <polygon points="${x0},${y0} ${x0+adj},${y0} ${x0+adj},${y0-opp}" fill="rgba(236,72,153,0.12)"/>
+        <line x1="${x0}" y1="${y0}" x2="${x0+adj}" y2="${y0}" stroke="#2563eb" stroke-width="4"/>
+        <line x1="${x0+adj}" y1="${y0}" x2="${x0+adj}" y2="${y0-opp}" stroke="#10b981" stroke-width="4"/>
+        <line x1="${x0}" y1="${y0}" x2="${x0+adj}" y2="${y0-opp}" stroke="#ec4899" stroke-width="4"/>
+        <rect x="${x0+adj-12}" y="${y0-12}" width="12" height="12" fill="none" stroke="#334155" stroke-width="2"/>
+        <text x="${x0+24}" y="${y0-8}" fill="#7c3aed" font-size="13">θ=${th}°</text>
+        <text x="${x0 + adj/2}" y="${y0+18}" text-anchor="middle" fill="#1d4ed8" font-size="12">પા.બા. (Adj)</text>
+        <text x="${x0 + adj + 8}" y="${y0 - opp/2}" fill="#059669" font-size="12">સા.બા. (Opp)</text>
+        <text x="${x0 + adj/2 - 22}" y="${y0 - opp/2 - 8}" fill="#be185d" font-size="12">કર્ણ (Hyp)</text>
+    `;
+    document.getElementById("trigInfo").innerHTML = `
+        sin(${th}°) = <strong>${sinV.toFixed(2)}</strong> | cos(${th}°) = <strong>${cosV.toFixed(2)}</strong> | tan(${th}°) = <strong>${tanV.toFixed(2)}</strong><br>
+        <span class="formula-highlight">નિત્યસમ: sin²(${th}°) + cos²(${th}°) = ${(sinV*sinV + cosV*cosV).toFixed(0)} ✓</span>
+    `;
+}
+
+/* ================= પ્રારંભિક લોડ ================= */
+window.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("magic_maths_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("themeIcon").className = "fa-solid fa-sun";
+        document.getElementById("themeText").innerText = "લાઈટ મોડ";
+    }
+    updateParallel();
+    updateComp();
+    updateTriAngles();
+    updatePyth();
+    updateBPT();
+    updateCircle1();
+    updateCyclic();
+    updateTangent();
+    updatePolygon();
+    updateCoord();
+    updateTrig();
+});
+</script>
+</body>
+</html>
