@@ -170,6 +170,7 @@
         .card-levels::before { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
         .card-shapes::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
         .card-labs::before { background: linear-gradient(90deg, #2563eb, #10b981); }
+        .card-numbers::before { background: linear-gradient(90deg, #f59e0b, #ec4899); }
         .card-games::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
         .card-marathon::before { background: linear-gradient(90deg, #10b981, #059669); }
 
@@ -188,6 +189,7 @@
         .icon-levels { background: linear-gradient(135deg, #2563eb, #06b6d4); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); }
         .icon-shapes { background: linear-gradient(135deg, #7c3aed, #ec4899); box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3); }
         .icon-labs { background: linear-gradient(135deg, #2563eb, #10b981); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); }
+        .icon-numbers { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3); }
         .icon-games { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3); }
         .icon-marathon { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3); }
 
@@ -265,6 +267,15 @@
         .btn-labs-go:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        .btn-numbers-go {
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            color: white;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+        }
+        .btn-numbers-go:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.45);
         }
         .btn-coming-soon {
             background: var(--inner-box);
@@ -363,15 +374,32 @@
             </a>
         </article>
 
-        <!-- ૪. ફાસ્ટ ગેમ્સ -->
+        <!-- ૪. ૧ થી ૧૦૦ જાદુઈ અંક લેબ -->
+        <article class="hub-card card-numbers">
+            <div>
+                <div class="card-top">
+                    <div class="card-icon icon-numbers"><i class="fa-solid fa-table-cells"></i></div>
+                    <span class="status-badge badge-live"><i class="fa-solid fa-circle-check"></i> લાઈવ છે</span>
+                </div>
+                <div class="card-body" style="margin-top: 14px;">
+                    <h3>૪. ૧ થી ૧૦૦ જાદુઈ અંક લેબ</h3>
+                    <p>ઊભા એકડાના મેજિક ચાર્ટ પર અવિભાજ્યની ચાળણી, ગાઉસનો સરવાળો (5050), અંકોની ગણતરી, ઘડિયાની પેટર્ન અને કોઈ પણ અંકની સંપૂર્ણ કુંડળી!</p>
+                </div>
+            </div>
+            <a href="numbers100.html" class="card-action-btn btn-numbers-go">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> જાદુઈ એકડા ખોલો
+            </a>
+        </article>
+
+        <!-- ૫. ફાસ્ટ ગેમ્સ -->
         <article class="hub-card card-games">
             <div>
                 <div class="card-top">
                     <div class="card-icon icon-games"><i class="fa-solid fa-gamepad"></i></div>
-                    <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૪</span>
+                    <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૫</span>
                 </div>
                 <div class="card-body" style="margin-top: 14px;">
-                    <h3>૪. ફાસ્ટ ગણિત ગેમ્સ</h3>
+                    <h3>૫. ફાસ્ટ ગણિત ગેમ્સ</h3>
                     <p>૬૦ સેકન્ડની ઝડપી સાદુરૂપ ચેલેન્જ અને વિભાજ્યતાની ચાવીઓની મજેદાર ગેમ, જેનાથી ગણતરીની ઝડપ અને આત્મવિશ્વાસ બંને વધે.</p>
                 </div>
             </div>
@@ -380,15 +408,15 @@
             </button>
         </article>
 
-        <!-- ૫. ટૂંકા & મેરેથોન ટેસ્ટ -->
+        <!-- ૬. ટૂંકા & મેરેથોન ટેસ્ટ -->
         <article class="hub-card card-marathon">
             <div>
                 <div class="card-top">
                     <div class="card-icon icon-marathon"><i class="fa-solid fa-stopwatch-20"></i></div>
-                    <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૫</span>
+                    <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૬</span>
                 </div>
                 <div class="card-body" style="margin-top: 14px;">
-                    <h3>૫. ટૂંકા ટેસ્ટ &amp; મેરેથોન</h3>
+                    <h3>૬. ટૂંકા ટેસ્ટ &amp; મેરેથોન</h3>
                     <p>૫ મિનિટના ઝડપી રિવિઝન ટેસ્ટ અને TET પરીક્ષાના અસલી માહોલ માટે ૫૦ થી ૧૦૦ પ્રશ્નોના મિક્સ મેરેથોન ટેસ્ટ.</p>
                 </div>
             </div>
