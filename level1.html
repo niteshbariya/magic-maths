@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>લેવલ સિરીઝ - ગણિતની જાદુઈ દુનિયા</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f8fafc;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --heading-color: #1e3a8a;
+            --border-color: #e2e8f0;
+            --shadow-md: 0 10px 25px -3px rgba(37, 99, 235, 0.1);
+        }
+        body.dark-mode {
+            --bg-color: #060913;
+            --container-bg: #0b1120;
+            --card-bg: #111a2e;
+            --inner-box: #17223b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #93c5fd;
+            --border-color: #1e293b;
+            --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.6);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 14px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 1050px;
+            background: var(--container-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 6px; }
+            .wrapper { padding: 14px; border-radius: 16px; }
+        }
+
+        /* હેડર */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .back-btn, .theme-btn {
+            padding: 8px 14px;
+            border-radius: 30px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-btn:hover, .theme-btn:hover { border-color: #3b82f6; }
+        .page-title {
+            font-size: 20px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* લેવલ મેપ */
+        .sync-status {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            background: var(--inner-box);
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+        }
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .level-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .level-card.unlocked:hover { transform: translateY(-4px); border-color: #3b82f6; }
+        .level-card.locked { opacity: 0.65; filter: grayscale(0.5); }
+        .lvl-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+            width: fit-content;
+        }
+        .lvl-open { background: rgba(37, 99, 235, 0.14); color: #2563eb; }
+        .lvl-done { background: rgba(16, 185, 129, 0.16); color: #059669; }
+        .lvl-lock { background: rgba(100, 116, 139, 0.18); color: var(--text-muted); }
+
+        .btn-main {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+        .btn-main:hover { transform: translateY(-2px); }
+        .btn-main:disabled { background: var(--border-color); color: var(--text-muted); cursor: not-allowed; transform: none; }
+
+        /* રીડિંગ મોડ */
+        .read-card {
+            background: var(--inner-box);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+        }
+        .read-card h3 { font-size: 16px; font-weight: 900; color: var(--heading-color); margin-bottom: 10px; }
+        .read-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; }
+
+        /* ક્વિઝ મોડ */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--inner-box);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .q-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+        }
+        .round-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+            background: rgba(124, 58, 237, 0.14);
+            color: #7c3aed;
+            margin-bottom: 10px;
+        }
+        body.dark-mode .round-tag { color: #c4b5fd; }
+        .q-text { font-size: 18px; font-weight: 800; line-height: 1.5; margin-bottom: 18px; color: var(--heading-color); }
+        .options-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 640px) { .options-list { grid-template-columns: 1fr; } }
+        .opt-btn {
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-size: 15px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .opt-btn:hover { border-color: #3b82f6; }
+        .opt-btn.selected {
+            border-color: #2563eb;
+            background: rgba(37, 99, 235, 0.14);
+            color: #1d4ed8;
+        }
+        body.dark-mode .opt-btn.selected { color: #93c5fd; }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .btn-sec {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* પરિણામ અને સમજૂતી */
+        .result-banner {
+            text-align: center;
+            padding: 26px;
+            border-radius: 18px;
+            background: var(--inner-box);
+            border: 2px solid var(--border-color);
+        }
+        .score-big { font-size: 42px; font-weight: 900; margin: 8px 0; }
+        .pass-color { color: #10b981; }
+        .fail-color { color: #ef4444; }
+        .review-item {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .review-item.wrong { border-left: 6px solid #ef4444; }
+        .review-item.correct { border-left: 6px solid #10b981; }
+        .exp-box {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: var(--inner-box);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header class="top-bar">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> હોમ પેજ</a>
+        <div class="page-title"><i class="fa-solid fa-layer-group"></i> લેવલ સિરીઝ</div>
+        <button class="theme-btn" onclick="switchTheme()">
+            <i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeText">ડાર્ક મોડ</span>
+        </button>
+    </header>
+
+    <!-- ૧. લેવલ મેપ -->
+    <section id="mapView">
+        <div class="sync-status" id="syncStatus">
+            <i class="fa-solid fa-spinner fa-spin"></i> ગૂગલ શીટમાંથી તમારી પ્રગતિ લોડ થઈ રહી છે...
+        </div>
+        <div class="levels-grid" id="levelsGrid" style="margin-top: 16px;"></div>
+    </section>
+
+    <!-- ૨. વાંચન મોડ -->
+    <section id="readingView" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h2 id="readTitle" style="font-size:20px; font-weight:900; color:var(--heading-color);"></h2>
+            <button class="btn-sec" onclick="showView('mapView')"><i class="fa-solid fa-list"></i> બધા લેવલ</button>
+        </div>
+        <div id="readContent"></div>
+        <button class="btn-main" style="margin-top:10px; padding:15px; font-size:16px;" onclick="startQuiz()">
+            <i class="fa-solid fa-play"></i> વાંચન પૂરું! ૨૫ પ્રશ્નોનો ટેસ્ટ શરૂ કરો
+        </button>
+    </section>
+
+    <!-- ૩. ક્વિઝ મોડ -->
+    <section id="quizView" class="hidden">
+        <div class="quiz-header">
+            <strong id="quizLevelLabel" style="font-size:14px; color:var(--heading-color);">લેવલ 1</strong>
+            <span id="qCounter" style="font-size:13.5px; font-weight:800;">પ્રશ્ન 1 / 25</span>
+            <span id="timerDisplay" style="font-family:monospace; font-size:14px; font-weight:900; color:#10b981;">
+                <i class="fa-regular fa-clock"></i> 00:00
+            </span>
+        </div>
+        <div class="progress-track" style="margin: 12px 0;">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="q-box">
+            <span class="round-tag" id="roundTag">વોર્મ-અપ</span>
+            <div class="q-text" id="qText"></div>
+            <div class="options-list" id="optionsList"></div>
+            <div class="quiz-nav">
+                <button class="btn-sec" id="prevBtn" onclick="prevQuestion()"><i class="fa-solid fa-chevron-left"></i> પાછળ</button>
+                <button class="btn-main" style="width:auto; padding:12px 24px;" id="nextBtn" onclick="nextQuestion()">આગળ <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ૪. પરિણામ મોડ -->
+    <section id="resultView" class="hidden">
+        <div class="result-banner">
+            <h2 id="resHeading" style="font-size:22px; font-weight:900;"></h2>
+            <div class="score-big" id="resScore">0 / 25</div>
+            <p id="resSubtext" style="font-size:14px; font-weight:700; color:var(--text-muted); margin-bottom:14px;"></p>
+            <div id="sheetSaveMsg" style="font-size:12.5px; font-weight:800; margin-bottom:16px; color:#2563eb;">
+                <i class="fa-solid fa-cloud-arrow-up fa-bounce"></i> ગૂગલ શીટમાં પરિણામ સેવ થઈ રહ્યું છે...
+            </div>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn-sec" onclick="showView('mapView')"><i class="fa-solid fa-layer-group"></i> લેવલ મેપ પર જાઓ</button>
+                <button class="btn-main" style="width:auto;" id="retryOrNextBtn"></button>
+            </div>
+        </div>
+        <h3 style="font-size:16px; font-weight:900; margin:18px 0 10px; color:var(--heading-color);">
+            <i class="fa-solid fa-clipboard-check"></i> પ્રશ્નવાર સમજૂતી (ખોટા પ્રશ્નો પહેલાં):
+        </h3>
+        <div id="reviewList"></div>
+    </section>
+</div>
+
+<script src="levels-data.js"></script>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-khogtnFjvjzRuv_ieBYJfx0TAxluM9OfoXlf72h9Yce14rdQu9_Xbmx3fnprk5Q30g/exec";
+
+const userEmail = (localStorage.getItem("portal_user_email") || "guest@magicmaths.in").toLowerCase().trim();
+const userName = localStorage.getItem("portal_user_name") || "વિદ્યાર્થી";
+
+let unlockedLevel = parseInt(localStorage.getItem("magic_maths_unlocked_level") || "1", 10);
+let bestScores = {};
+let currentLevelObj = null;
+let currentQIndex = 0;
+let userAnswers = [];
+let timerInterval = null;
+let secondsElapsed = 0;
+
+function switchTheme() {
+    const isDark = document.body.classList.toggle("dark-mode");
+    localStorage.setItem("magic_maths_theme", isDark ? "dark" : "light");
+    document.getElementById("themeIcon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    document.getElementById("themeText").innerText = isDark ? "લાઈટ મોડ" : "ડાર્ક મોડ";
+}
+
+function showView(viewId) {
+    ["mapView", "readingView", "quizView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+    document.getElementById(viewId).classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function loadCloudProgress() {
+    renderLevelsMap();
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "getMagicMathsProgress", email: userEmail })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data && data.success) {
+            unlockedLevel = Math.max(unlockedLevel, data.unlockedLevel || 1);
+            bestScores = data.bestScores || {};
+            localStorage.setItem("magic_maths_unlocked_level", unlockedLevel);
+            document.getElementById("syncStatus").innerHTML = `<i class="fa-solid fa-cloud-check" style="color:#10b981;"></i> ગૂગલ શીટ સાથે જોડાયેલ છે (${userName}) | અનલોક: લેવલ ${unlockedLevel}`;
+            renderLevelsMap();
+        }
+    })
+    .catch(() => {
+        document.getElementById("syncStatus").innerHTML = `<i class="fa-solid fa-wifi" style="color:#f59e0b;"></i> ઓફલાઇન મોડ (${userName}) | અનલોક: લેવલ ${unlockedLevel}`;
+    });
+}
+
+function renderLevelsMap() {
+    const grid = document.getElementById("levelsGrid");
+    grid.innerHTML = "";
+    LEVELS_DATA.forEach(lvl => {
+        const isUnlocked = lvl.level <= unlockedLevel;
+        const best = bestScores[lvl.level];
+        const isPassed = best >= 80;
+
+        const card = document.createElement("div");
+        card.className = "level-card " + (isUnlocked ? "unlocked" : "locked");
+
+        let badgeHtml = isPassed
+            ? `<span class="lvl-badge lvl-done"><i class="fa-solid fa-trophy"></i> પાસ (શ્રેષ્ઠ: ${best}%)</span>`
+            : (isUnlocked
+                ? `<span class="lvl-badge lvl-open"><i class="fa-solid fa-lock-open"></i> અનલોક</span>`
+                : `<span class="lvl-badge lvl-lock"><i class="fa-solid fa-lock"></i> લોક છે</span>`);
+
+        card.innerHTML = `
+            <div>
+                ${badgeHtml}
+                <h3 style="font-size:17px; font-weight:900; margin:10px 0 6px; color:var(--heading-color);">લેવલ ${lvl.level}: ${lvl.title}</h3>
+                <p style="font-size:13px; color:var(--text-muted); font-weight:600; line-height:1.5;">${lvl.subtitle}</p>
+            </div>
+            <button class="btn-main" ${isUnlocked ? "" : "disabled"} onclick="openLevel(${lvl.level})">
+                ${isUnlocked ? '<i class="fa-solid fa-book-open-reader"></i> વાંચો અને રમો' : '<i class="fa-solid fa-lock"></i> અગાઉનું લેવલ પાસ કરો'}
+            </button>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function openLevel(lvlNum) {
+    currentLevelObj = LEVELS_DATA.find(l => l.level === lvlNum);
+    if (!currentLevelObj) return;
+    document.getElementById("readTitle").innerText = `લેવલ ${currentLevelObj.level}: ${currentLevelObj.title}`;
+    document.getElementById("readContent").innerHTML = currentLevelObj.readingHtml;
+    showView("readingView");
+}
+
+function startQuiz() {
+    currentQIndex = 0;
+    userAnswers = new Array(currentLevelObj.questions.length).fill(null);
+    secondsElapsed = 0;
+    clearInterval(timerInterval);
+    document.getElementById("quizLevelLabel").innerText = `લેવલ ${currentLevelObj.level}`;
+    updateTimerText();
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        updateTimerText();
+    }, 1000);
+    renderQuestion();
+    showView("quizView");
+}
+
+function updateTimerText() {
+    const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+    const s = String(secondsElapsed % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").innerHTML = `<i class="fa-regular fa-clock"></i> ${m}:${s}`;
+}
+
+function renderQuestion() {
+    const qObj = currentLevelObj.questions[currentQIndex];
+    const total = currentLevelObj.questions.length;
+    document.getElementById("qCounter").innerText = `પ્રશ્ન ${currentQIndex + 1} / ${total}`;
+    document.getElementById("progressFill").style.width = `${((currentQIndex + 1) / total) * 100}%`;
+    document.getElementById("roundTag").innerText = qObj.round;
+    document.getElementById("qText").innerHTML = `${currentQIndex + 1}. ${qObj.q}`;
+
+    const optsDiv = document.getElementById("optionsList");
+    optsDiv.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn" + (userAnswers[currentQIndex] === idx ? " selected" : "");
+        btn.innerHTML = `<strong>${letters[idx]})</strong> <span>${opt}</span>`;
+        btn.onclick = () => {
+            userAnswers[currentQIndex] = idx;
+            renderQuestion();
+        };
+        optsDiv.appendChild(btn);
+    });
+
+    document.getElementById("prevBtn").disabled = currentQIndex === 0;
+    const nextBtn = document.getElementById("nextBtn");
+    if (currentQIndex === total - 1) {
+        nextBtn.innerHTML = '<i class="fa-solid fa-check-double"></i> ટેસ્ટ સબમિટ કરો';
+    } else {
+        nextBtn.innerHTML = 'આગળ <i class="fa-solid fa-chevron-right"></i>';
+    }
+}
+
+function prevQuestion() {
+    if (currentQIndex > 0) { currentQIndex--; renderQuestion(); }
+}
+
+function nextQuestion() {
+    const total = currentLevelObj.questions.length;
+    if (currentQIndex < total - 1) {
+        currentQIndex++;
+        renderQuestion();
+    } else {
+        const unanswered = userAnswers.filter(a => a === null).length;
+        if (unanswered > 0 && !confirm(`હજુ ${unanswered} પ્રશ્નો બાકી છે. શું તમે ટેસ્ટ સબમિટ કરવા માંગો છો?`)) return;
+        submitQuiz();
+    }
+}
+
+function submitQuiz() {
+    clearInterval(timerInterval);
+    const total = currentLevelObj.questions.length;
+    let score = 0;
+    const reviewItems = [];
+
+    currentLevelObj.questions.forEach((qObj, idx) => {
+        const isCorrect = userAnswers[idx] === qObj.ans;
+        if (isCorrect) score++;
+        reviewItems.push({ idx, qObj, userAns: userAnswers[idx], isCorrect });
+    });
+
+    const pct = Math.round((score / total) * 100);
+    const passed = score >= 20; // 80%+
+    const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+    const s = String(secondsElapsed % 60).padStart(2, "0");
+    const timeStr = `${m}:${s}`;
+
+    if (passed && currentLevelObj.level >= unlockedLevel) {
+        unlockedLevel = currentLevelObj.level + 1;
+        localStorage.setItem("magic_maths_unlocked_level", unlockedLevel);
+    }
+    if (!bestScores[currentLevelObj.level] || pct > bestScores[currentLevelObj.level]) {
+        bestScores[currentLevelObj.level] = pct;
+    }
+
+    document.getElementById("resHeading").innerText = passed ? "🎉 અભિનંદન! આગળનું લેવલ અનલોક થયું!" : "💪 સરસ પ્રયાસ! ૨૦+ ગુણ લાવીને આગળ વધો";
+    const scoreEl = document.getElementById("resScore");
+    scoreEl.innerText = `${score} / ${total} (${pct}%)`;
+    scoreEl.className = "score-big " + (passed ? "pass-color" : "fail-color");
+    document.getElementById("resSubtext").innerText = `લીધેલ સમય: ${timeStr} | ટાર્ગેટ: ૨૦ / ૨૫ (૮૦%)`;
+
+    const actionBtn = document.getElementById("retryOrNextBtn");
+    const nextLvl = LEVELS_DATA.find(l => l.level === currentLevelObj.level + 1);
+    if (passed && nextLvl) {
+        actionBtn.innerHTML = `<i class="fa-solid fa-forward"></i> લેવલ ${nextLvl.level} શરૂ કરો`;
+        actionBtn.onclick = () => openLevel(nextLvl.level);
+    } else {
+        actionBtn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> આ જ લેવલ ફરી રમો`;
+        actionBtn.onclick = () => startQuiz();
+    }
+
+    // ખોટા પ્રશ્નો પહેલાં બતાવો
+    reviewItems.sort((a, b) => Number(a.isCorrect) - Number(b.isCorrect));
+    const revDiv = document.getElementById("reviewList");
+    revDiv.innerHTML = "";
+    reviewItems.forEach(item => {
+        const uText = item.userAns !== null ? item.qObj.options[item.userAns] : "જવાબ નથી આપ્યો";
+        const cText = item.qObj.options[item.qObj.ans];
+        revDiv.innerHTML += `
+            <div class="review-item ${item.isCorrect ? "correct" : "wrong"}">
+                <div style="font-weight:800; font-size:14.5px; margin-bottom:6px;">પ્રશ્ન ${item.idx + 1}: ${item.qObj.q}</div>
+                <div style="font-size:13px; font-weight:700;">
+                    તમારો જવાબ: <span style="color:${item.isCorrect ? '#10b981' : '#ef4444'}">${uText}</span>
+                    ${!item.isCorrect ? ` | સાચો જવાબ: <span style="color:#10b981">${cText}</span>` : ""}
+                </div>
+                <div class="exp-box"><i class="fa-solid fa-lightbulb" style="color:#f59e0b;"></i> ${item.qObj.exp}</div>
+            </div>
+        `;
+    });
+
+    showView("resultView");
+    renderLevelsMap();
+
+    // ગૂગલ શીટમાં સેવ કરો
+    const saveMsg = document.getElementById("sheetSaveMsg");
+    saveMsg.innerHTML = '<i class="fa-solid fa-cloud-arrow-up fa-bounce"></i> ગૂગલ શીટમાં પરિણામ સેવ થઈ રહ્યું છે...';
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+            action: "saveMagicMathsResult",
+            email: userEmail,
+            name: userName,
+            level: currentLevelObj.level,
+            topic: currentLevelObj.title,
+            score: score,
+            total: total,
+            percentage: pct,
+            timeTaken: timeStr,
+            passed: passed
+        })
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res && res.success) {
+            saveMsg.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#10b981;"></i> પરિણામ ગૂગલ શીટમાં સુરક્ષિત સેવ થઈ ગયું!';
+        } else {
+            saveMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> શીટમાં સેવ કરવામાં થોડી અડચણ આવી.';
+        }
+    })
+    .catch(() => {
+        saveMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> ઇન્ટરનેટ ન હોવાથી માત્ર આ ડિવાઇસમાં સેવ થયું છે.';
+    });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("magic_maths_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("themeIcon").className = "fa-solid fa-sun";
+        document.getElementById("themeText").innerText = "લાઈટ મોડ";
+    }
+    loadCloudProgress();
+});
+</script>
+</body>
+</html>
