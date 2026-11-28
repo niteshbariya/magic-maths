@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ગણિતનો મહા-ખજાનો (શોર્ટકટ ઈ-બુક) - TET થી GPSC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f0f4ff;
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f8fafc;
+            --text-color: #0f172a;
+            --text-muted: #475569;
+            --heading-color: #1e3a8a;
+            --border-color: #e2e8f0;
+            --table-head: #eff6ff;
+            --shadow-md: 0 10px 28px -4px rgba(79, 70, 229, 0.14);
+        }
+        body.dark-mode {
+            --bg-color: #060913;
+            --container-bg: #0b1120;
+            --card-bg: #111a2e;
+            --inner-box: #17223b;
+            --text-color: #f8fafc;
+            --text-muted: #cbd5e1;
+            --heading-color: #93c5fd;
+            --border-color: #1e293b;
+            --table-head: #1e293b;
+            --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.65);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 14px;
+            transition: background 0.3s, color 0.3s;
+            line-height: 1.65;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 1240px;
+            background: var(--container-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 6px; }
+            .wrapper { padding: 12px; border-radius: 16px; gap: 14px; }
+        }
+
+        /* ટોપ બાર */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            padding: 8px 14px;
+            border-radius: 30px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { border-color: #7c3aed; transform: translateY(-1px); }
+        .nav-btn.print-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            border-color: transparent;
+        }
+        .page-title {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* હીરો બેનર */
+        .hero-box {
+            background: linear-gradient(135deg, #312e81 0%, #7c3aed 48%, #db2777 100%);
+            border-radius: 20px;
+            padding: 22px 26px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 12px 26px rgba(124, 58, 237, 0.3);
+        }
+        .hero-box h2 { font-size: 21px; font-weight: 900; margin-bottom: 4px; }
+        .hero-box p { font-size: 13.5px; opacity: 0.92; font-weight: 600; max-width: 680px; }
+        .hero-badge {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255,255,255,0.3);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* સર્ચ અને ફિલ્ટર */
+        .controls-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--inner-box);
+            padding: 14px;
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+        }
+        .search-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7c3aed;
+            font-size: 15px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 11px 16px 11px 40px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: #7c3aed; }
+
+        .cat-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cat-btn {
+            padding: 7px 13px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .cat-btn:hover { border-color: #ec4899; transform: translateY(-1px); }
+        .cat-btn.active {
+            background: linear-gradient(135deg, #4f46e5, #ec4899);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        /* નોંધ કાર્ડ્સ ગ્રિડ */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 900px) {
+            .notes-grid { grid-template-columns: 1fr; }
+        }
+
+        .note-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .note-card.full { grid-column: 1 / -1; }
+        .note-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+        }
+        .c-blue::before   { background: linear-gradient(90deg, #2563eb, #06b6d4); }
+        .c-purple::before { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+        .c-amber::before  { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+        .c-green::before  { background: linear-gradient(90deg, #10b981, #059669); }
+        .c-indigo::before { background: linear-gradient(90deg, #4f46e5, #0ea5e9); }
+        .c-pink::before   { background: linear-gradient(90deg, #db2777, #f59e0b); }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 2px;
+        }
+        .card-ico {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: #ffffff;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+        .bg-blue   { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+        .bg-purple { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+        .bg-amber  { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .bg-green  { background: linear-gradient(135deg, #10b981, #059669); }
+        .bg-indigo { background: linear-gradient(135deg, #4f46e5, #0ea5e9); }
+        .bg-pink   { background: linear-gradient(135deg, #db2777, #f59e0b); }
+
+        .card-head h3 {
+            font-size: 17.5px;
+            font-weight: 900;
+            color: var(--heading-color);
+        }
+
+        /* લિસ્ટ, બોક્સ અને ટેબલ */
+        .note-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .note-list li {
+            padding-left: 18px;
+            position: relative;
+        }
+        .note-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #ec4899;
+            font-weight: 900;
+        }
+
+        .trick-box {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 5px solid #7c3aed;
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .tip-box {
+            background: rgba(245, 158, 11, 0.13);
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 12.8px;
+            font-weight: 700;
+        }
+        .formula-pill {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.14);
+            color: #1d4ed8;
+            padding: 2px 8px;
+            border-radius: 7px;
+            font-weight: 900;
+        }
+        body.dark-mode .formula-pill { color: #93c5fd; }
+
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1.5px solid var(--border-color); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 9px 11px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+        th {
+            background: var(--table-head);
+            color: var(--heading-color);
+            font-weight: 900;
+        }
+        tr:last-child td { border-bottom: none; }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-top: 12px;
+            border-top: 2px dashed var(--border-color);
+        }
+
+        /* પ્રિન્ટ / PDF માટે */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .wrapper { border: none; box-shadow: none; padding: 0; }
+            .top-bar, .controls-bar { display: none !important; }
+            .note-card { break-inside: avoid; box-shadow: none; border: 1.5px solid #cbd5e1; }
+            .notes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header class="top-bar">
+        <a href="index.html" class="nav-btn"><i class="fa-solid fa-arrow-left"></i> હોમ પેજ</a>
+        <div class="page-title"><i class="fa-solid fa-book-open-reader"></i> ગણિતનો મહા-ખજાનો (શોર્ટકટ ઈ-બુક)</div>
+        <div class="top-actions">
+            <button class="nav-btn print-btn" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF / પ્રિન્ટ</button>
+            <button class="nav-btn" onclick="switchTheme()">
+                <i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeText">ડાર્ક મોડ</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero-box">
+        <div>
+            <h2>✨ TET, TAT, વર્ગ-૩ અને GPSC માટે ગણિતની સંપૂર્ણ શોર્ટકટ નોંધ!</h2>
+            <p>એકમો, સંખ્યા પદ્ધતિ, અંકગણિત, વ્યાજ, વિસ્તરણ-સમીકરણ, ભૂમિતિના પ્રમેયો અને ભારતના મહાન ગણિતશાસ્ત્રીઓ — બધું જ એક જ જગ્યાએ રંગીન અને સરળ ભાષામાં.</p>
+        </div>
+        <div class="hero-badge">
+            🏆 ૧૦૦% પરીક્ષાલક્ષી<br><span style="color:#fde047; font-size:15px;">રોકડા માર્ક્સની ચાવી</span>
+        </div>
+    </section>
+
+    <!-- સર્ચ અને ફિલ્ટર બાર -->
+    <section class="controls-bar">
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="કોઈ પણ ટોપિક, સૂત્ર કે શબ્દ શોધો (દા.ત. વ્યાજ, વર્તુળ, હેક્ટર, રામાનુજન)..." oninput="filterNotes()">
+        </div>
+        <div class="cat-pills" id="catPills">
+            <button class="cat-btn active" onclick="setCat('all', this)">🌟 બધા વિભાગ</button>
+            <button class="cat-btn" onclick="setCat('units', this)">📏 એકમો</button>
+            <button class="cat-btn" onclick="setCat('numbers', this)">🔢 સંખ્યા પદ્ધતિ</button>
+            <button class="cat-btn" onclick="setCat('arith', this)">💰 અંકગણિત &amp; વ્યાજ</button>
+            <button class="cat-btn" onclick="setCat('alg', this)">⚖️ બીજગણિત &amp; સમીકરણ</button>
+            <button class="cat-btn" onclick="setCat('geo', this)">📐 ભૂમિતિ</button>
+            <button class="cat-btn" onclick="setCat('great', this)">🇮🇳 મહાન ગણિતશાસ્ત્રીઓ</button>
+        </div>
+    </section>
+
+    <main class="notes-grid" id="notesGrid">
+
+        <!-- ૧. એકમ રૂપાંતરણ -->
+        <article class="note-card c-blue full" data-cat="units">
+            <div class="card-head">
+                <div class="card-ico bg-blue"><i class="fa-solid fa-ruler-combined"></i></div>
+                <h3>૧. બધા જ એકમો અને રૂપાંતરણ (Unit Conversion)</h3>
+            </div>
+            <div class="trick-box">
+                🪄 <strong>મેટ્રિક મંત્ર:</strong> કિલો ➜ હેક્ટો ➜ ડેકા ➜ [મીટર / ગ્રામ / લિટર] ➜ ડેસી ➜ સેન્ટી ➜ મિલી<br>
+                ચાવી: <strong>"કાલો હસમુખ દાદા (મી/ગ્રા/લિ) દેશી સેવ મમરા"</strong> | ડાબેથી જમણે = <strong>×10</strong>, જમણેથી ડાબે = <strong>÷10</strong>.
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>વિભાગ</th><th>મુખ્ય રૂપાંતરણ</th><th>પરીક્ષામાં ખાસ પૂછાતું</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>લંબાઈ</strong></td><td>1 કિમી = 1000 મી | 1 મી = 100 સેમી = 1000 મિમી</td><td>1 ઇંચ = 2.54 સેમી | 1 ફૂટ = 12 ઇંચ | 1 માઈલ ≈ 1.609 કિમી | 1 નોટિકલ માઈલ = 1.852 કિમી</td></tr>
+                        <tr><td><strong>વજન</strong></td><td>1 કિગ્રા = 1000 ગ્રામ | 1 ગ્રામ = 1000 મિલિગ્રામ</td><td>1 મણ = 20 કિગ્રા | 1 ક્વિન્ટલ = 100 કિગ્રા (5 મણ) | 1 ટન = 1000 કિગ્રા</td></tr>
+                        <tr><td><strong>પ્રવાહી &amp; ઘનફળ</strong></td><td>1 લિટર = 1000 મિલિ | 1 મિલિ = 1 સેમી³ (cc)</td><td><strong>1 ઘન મીટર (m³) = 1000 લિટર</strong> | 1 કિલોલિટર = 1000 લિટર</td></tr>
+                        <tr><td><strong>જમીન માપણી</strong></td><td>1 એર = 100 m² | 1 હેક્ટર = 10,000 m² (100 એર)</td><td>1 એકર = 43,560 ચો.ફૂટ (≈4047 m²) | 1 એકર = 40 ગુઠા | 1 હેક્ટર ≈ 2.47 એકર</td></tr>
+                        <tr><td><strong>ઝડપ &amp; તાપમાન</strong></td><td>km/h → m/s = <strong>×(5/18)</strong> | m/s → km/h = <strong>×(18/5)</strong></td><td>C/5 = (F-32)/9 | <strong>-40°C = -40°F</strong> (બંને સરખા!) | π રેડિયન = 180°</td></tr>
+                        <tr><td><strong>જથ્થો</strong></td><td>1 જોડી = 2 | 1 ડઝન = 12 | 1 કોડી = 20</td><td>1 ગ્રોસ = 144 (12 ડઝન) | 1 દસ્તો = 24 કાગળ | 1 રીમ = 480 (આધુનિક 500) કાગળ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ૨. સંખ્યા પરિવાર & સંમેય-અસંમેય -->
+        <article class="note-card c-purple" data-cat="numbers">
+            <div class="card-head">
+                <div class="card-ico bg-purple"><i class="fa-solid fa-hashtag"></i></div>
+                <h3>૨. સંખ્યા પરિવાર, સંમેય &amp; અસંમેય</h3>
+            </div>
+            <ul class="note-list">
+                <li><strong>પ્રાકૃતિક (N):</strong> 1, 2, 3... | <strong>પૂર્ણ (W):</strong> 0, 1, 2... | <strong>પૂર્ણાંક (Z):</strong> ...-2, -1, 0, 1, 2...</li>
+                <li><strong>સંમેય (Q):</strong> p/q (q ≠ 0) સ્વરૂપ — દા.ત. 0, -5, 2/7, 0.25, 0.333..., √9.</li>
+                <li><strong>અસંમેય (I):</strong> p/q માં ન લખાય — દા.ત. √2, √3, √5, <strong>π</strong>, 0.101001...</li>
+                <li><strong>અવિભાજ્ય:</strong> 1 થી 100 માં કુલ <strong>25</strong> (1-50 માં 15, 51-100 માં 10), સરવાળો = <strong>1060</strong>.</li>
+                <li><strong>વિશેષ:</strong> 1 તટસ્થ છે | 2 એકમાત્ર બેકી અવિભાજ્ય | સૌથી નાની વિભાજ્ય = 4.</li>
+                <li><strong>વિરોધી vs વ્યસ્ત:</strong> વિરોધીનો સરવાળો = 0 | વ્યસ્તનો ગુણાકાર = 1 | <strong>0 નો વ્યસ્ત નથી!</strong></li>
+            </ul>
+            <div class="tip-box">
+                ⭐ <strong>TET/GPSC ફેવરિટ:</strong> <strong>π</strong> અસંમેય છે, પણ <strong>22/7</strong> સંમેય છે! | 1 થી 100 માં <strong>0 = 11 વાર, 1 = 21 વાર, 2–9 = 20 વાર</strong> આવે.
+            </div>
+        </article>
+
+        <!-- ૩. વિભાજ્યતા, એકમનો અંક & વિશેષ સંખ્યાઓ -->
+        <article class="note-card c-indigo" data-cat="numbers">
+            <div class="card-head">
+                <div class="card-ico bg-indigo"><i class="fa-solid fa-key"></i></div>
+                <h3>૩. વિભાજ્યતા, એકમનો અંક &amp; ખાસ ટ્રિક્સ</h3>
+            </div>
+            <ul class="note-list">
+                <li><strong>બાર (Bar) ટ્રિક:</strong> <span class="formula-pill">0.7̅ = 7/9</span> | <span class="formula-pill">0.27̅ = (27-2)/90 = 5/18</span></li>
+                <li><strong>એકમનો અંક:</strong> 0, 1, 5, 6 = એ જ રહે | 4 (એકી→4, બેકી→6) | 9 (એકી→9, બેકી→1) | બાકીમાં ઘાત ÷ 4 નો શેષ!</li>
+                <li><strong>11 ની ચાવી:</strong> એકી સ્થાનના અંકોનો સરવાળો − બેકી સ્થાનનો સરવાળો = 0 કે 11 નો ગુણિત.</li>
+                <li><strong>સંપૂર્ણ સંખ્યા (1-100 માં ફક્ત 2):</strong> <strong>6</strong> (1+2+3) અને <strong>28</strong> (1+2+4+7+14).</li>
+                <li><strong>રામાનુજન સંખ્યા:</strong> <strong>1729</strong> = 1³ + 12³ = 9³ + 10³.</li>
+                <li><strong>રોમન અંકો:</strong> I=1, V=5, X=10, L=50, C=100, D=500, M=1000.</li>
+            </ul>
+            <div class="trick-box">
+                🪄 <strong>કુલ અવયવો (GPSC):</strong> 72 = 2³ × 3² ➜ દરેક ઘાતમાં +1 ઉમેરી ગુણો: (3+1)×(2+1) = <strong>12 અવયવો</strong>!
+            </div>
+        </article>
+
+        <!-- ૪. ટકાવારી -->
+        <article class="note-card c-green" data-cat="arith">
+            <div class="card-head">
+                <div class="card-ico bg-green"><i class="fa-solid fa-percent"></i></div>
+                <h3>૪. ટકાવારી (Percentage) — ગોલ્ડન શોર્ટકટ</h3>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td><strong>1/2</strong> = 50%</td><td><strong>1/3</strong> = 33.33%</td><td><strong>1/4</strong> = 25%</td><td><strong>1/5</strong> = 20%</td></tr>
+                        <tr><td><strong>1/6</strong> = 16.66%</td><td><strong>1/7</strong> = 14.28%</td><td><strong>1/8</strong> = 12.5%</td><td><strong>1/9</strong> = 11.11%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="note-list">
+                <li><strong>અદલા-બદલી ટ્રિક:</strong> A ના B% = B ના A% (દા.ત. 50 ના 48% = 48 ના 50% = <strong>24</strong>).</li>
+                <li><strong>સતત બે ફેરફાર:</strong> <span class="formula-pill">±x ±y + (xy / 100)</span></li>
+                <li><strong>ભાવ વધે તો વપરાશ ઘટાડો:</strong> <span class="formula-pill">R / (100 + R) × 100</span> (ઘટે તો 100 − R).</li>
+            </ul>
+        </article>
+
+        <!-- ૫. નફો, ખોટ & વળતર -->
+        <article class="note-card c-amber" data-cat="arith">
+            <div class="card-head">
+                <div class="card-ico bg-amber"><i class="fa-solid fa-tags"></i></div>
+                <h3>૫. નફો, ખોટ અને વળતર</h3>
+            </div>
+            <ul class="note-list">
+                <li><strong>CP &amp; MP નો સંબંધ (GPSC):</strong> <span class="formula-pill">CP / MP = (100 − વળતર%) / (100 + નફો%)</span></li>
+                <li><strong>સમાન વેચાણ કિંમત (x% નફો, x% ખોટ):</strong> હંમેશા ખોટ = <span class="formula-pill">(x² / 100)%</span></li>
+                <li><strong>બેઈમાન વેપારી:</strong> નફો % = (ઓછું વજન ÷ સાચું તોલેલું વજન) × 100.</li>
+                <li><strong>સમતુલ્ય વળતર:</strong> <span class="formula-pill">x + y − (xy / 100)</span></li>
+                <li><strong>"4 ખરીદો, 1 ફ્રી":</strong> વળતર = 1 / (4+1) × 100 = <strong>20%</strong>.</li>
+            </ul>
+        </article>
+
+        <!-- ૬. સાદું અને ચક્રવૃદ્ધિ વ્યાજ -->
+        <article class="note-card c-pink" data-cat="arith">
+            <div class="card-head">
+                <div class="card-ico bg-pink"><i class="fa-solid fa-coins"></i></div>
+                <h3>૬. સાદું વ્યાજ (SI) &amp; ચક્રવૃદ્ધિ વ્યાજ (CI)</h3>
+            </div>
+            <ul class="note-list">
+                <li><strong>સાદું વ્યાજ:</strong> I = PRT / 100 | રકમ 'n' ગણી થવાનો સમય: <span class="formula-pill">T = (n−1)×100 / R</span></li>
+                <li><strong>CI માટે ગુણોત્તર ટ્રિક (સૂત્ર વગર!):</strong> ૨ વર્ષ = <strong>2:1</strong> | ૩ વર્ષ = <strong>3:3:1</strong> | ૪ વર્ષ = <strong>4:6:4:1</strong>.</li>
+                <li><strong>૨ વર્ષનો CI − SI તફાવત:</strong> <span class="formula-pill">P × (R / 100)²</span></li>
+                <li><strong>૩ વર્ષનો CI − SI તફાવત:</strong> <span class="formula-pill">P(R/100)² × (300 + R)/100</span></li>
+                <li><strong>અર્ધવાર્ષિક:</strong> દર અડધો (R/2), સમય બમણો (2T) | <strong>ત્રિમાસિક:</strong> દર R/4, સમય 4T.</li>
+            </ul>
+        </article>
+
+        <!-- ૭. મિશ્રણ, કામ-સમય, ટ્રેન & હોડી -->
+        <article class="note-card c-blue" data-cat="arith">
+            <div class="card-head">
+                <div class="card-ico bg-blue"><i class="fa-solid fa-train"></i></div>
+                <h3>૭. મિશ્રણ, કામ-સમય, ટ્રેન &amp; હોડી</h3>
+            </div>
+            <ul class="note-list">
+                <li><strong>મિશ્રણ ('X' નિયમ):</strong> સસ્તી : મોંઘી = <span class="formula-pill">(D − M) : (M − C)</span></li>
+                <li><strong>દૂધ-પાણી અદલાબદલી (n વખત):</strong> બાકી શુદ્ધ દૂધ = <span class="formula-pill">x (1 − y/x)ⁿ</span></li>
+                <li><strong>MDH સૂત્ર:</strong> <span class="formula-pill">(M₁ × D₁ × H₁) / W₁ = (M₂ × D₂ × H₂) / W₂</span></li>
+                <li><strong>સમાન અંતર સરેરાશ ઝડપ:</strong> <span class="formula-pill">2xy / (x + y)</span></li>
+                <li><strong>ટ્રેન સાપેક્ષ ઝડપ:</strong> સામસામે = સરવાળો (+) | એક જ દિશા = બાદબાકી (−).</li>
+                <li><strong>હોડી-પ્રવાહ:</strong> હોડી = (D+U)/2 | પ્રવાહ = (D−U)/2.</li>
+            </ul>
+        </article>
+
+        <!-- ૮. વિસ્તરણ, સમીકરણ & શ્રેણી -->
+        <article class="note-card c-purple full" data-cat="alg">
+            <div class="card-head">
+                <div class="card-ico bg-purple"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>૮. વિસ્તરણ (નિત્યસમ), સમીકરણ &amp; શ્રેણી (AP/GP)</h3>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>નિત્યસમ / ખ્યાલ</th><th>સીધું સૂત્ર / શોર્ટકટ</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>મુખ્ય વિસ્તરણ</strong></td><td>(a+b)² + (a−b)² = <strong>2(a²+b²)</strong> &nbsp;|&nbsp; (a+b)² − (a−b)² = <strong>4ab</strong> &nbsp;|&nbsp; a² − b² = (a−b)(a+b)</td></tr>
+                        <tr><td><strong>GPSC જાદુઈ નિયમ</strong></td><td>જો <strong>a + b + c = 0</strong>, તો હંમેશા <strong>a³ + b³ + c³ = 3abc</strong> &nbsp;|&nbsp; x + 1/x = k ➜ x²+1/x² = <strong>k²−2</strong>, x³+1/x³ = <strong>k³−3k</strong></td></tr>
+                        <tr><td><strong>દ્વિચલ સુરેખ સમીકરણ</strong></td><td>a₁/a₂ ≠ b₁/b₂ (અનન્ય ઉકેલ) | a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (ઉકેલ ન મળે) | બધા સરખા (અનંત ઉકેલ)</td></tr>
+                        <tr><td><strong>દ્વિઘાત સમીકરણ</strong></td><td>વિવેચક D = b² − 4ac (D=0 ➜ સમાન બીજ) | બીજનો સરવાળો = <strong>−b/a</strong> | ગુણાકાર = <strong>c/a</strong></td></tr>
+                        <tr><td><strong>સરવાળા &amp; શ્રેણી</strong></td><td>Σn = n(n+1)/2 | એકી = <strong>n²</strong> | બેકી = <strong>n(n+1)</strong> | Σn² = n(n+1)(2n+1)/6 | AP: Tₙ = a+(n−1)d</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- ૯. ભૂમિતિનો સંપૂર્ણ વિભાગ -->
+        <article class="note-card c-green full" data-cat="geo">
+            <div class="card-head">
+                <div class="card-ico bg-green"><i class="fa-solid fa-compass-drafting"></i></div>
+                <h3>૯. ભૂમિતિનો સંપૂર્ણ વિભાગ (ખૂણા, ત્રિકોણ, વર્તુળ &amp; 2D/3D)</h3>
+            </div>
+            <ul class="note-list">
+                <li><strong>ખૂણા:</strong> કોટિકોણ = 90° | પૂરકકોણ = 180° | સમાંતર રેખામાં અભિકોણ (X), અનુકોણ (F) અને યુગ્મકોણ (Z) સરખા હોય.</li>
+                <li><strong>ત્રિકોણ:</strong> સરવાળો = 180° | બહિષ્કોણ = અંદરના બે દૂરના ખૂણાનો સરવાળો | મધ્યકેન્દ્ર મધ્યગાને <strong>2 : 1</strong> માં વહેંચે.</li>
+                <li><strong>પાયથાગોરસ ત્રિપુટી:</strong> (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (9, 40, 41).</li>
+                <li><strong>બહુકોણ (n બાજુ):</strong> અંદરના ખૂણા = <strong>(n−2)×180°</strong> | બહારના બધા ખૂણા = હંમેશા <strong>360°</strong> | વિકર્ણો = <strong>n(n−3)/2</strong>.</li>
+                <li><strong>વર્તુળ:</strong> અર્ધવર્તુળમાં ખૂણો = <strong>90°</strong> | કેન્દ્રનો ખૂણો = 2 × પરિઘનો ખૂણો | ચક્રીય ચતુષ્કોણ સામસામે = <strong>180°</strong> | સ્પર્શક PA = PB.</li>
+            </ul>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>આકાર</th><th>ક્ષેત્રફળ / વક્રસપાટી</th><th>પરિમિતિ / ઘનફળ</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>સમબાજુ ત્રિકોણ</strong></td><td>(√3 / 4) a²</td><td>ઊંચાઈ = (√3 / 2) a | પરિમિતિ = 3a</td></tr>
+                        <tr><td><strong>સમબાજુ / સમલંબ ચતુષ્કોણ</strong></td><td>સમબાજુ = ½ × d₁ × d₂</td><td>સમલંબ = ½ × (a + b) × h</td></tr>
+                        <tr><td><strong>નળાકાર &amp; શંકુ</strong></td><td>નળાકાર વક્ર = 2πrh | શંકુ વક્ર = πrl</td><td>નળાકાર V = <strong>πr²h</strong> | શંકુ V = <strong>(1/3)πr²h</strong></td></tr>
+                        <tr><td><strong>ગોળો &amp; અર્ધગોળો</strong></td><td>ગોળો = 4πr² | <strong>અર્ધગોળો કુલ = 3πr²</strong></td><td>ગોળો V = (4/3)πr³ | અર્ધગોળો V = (2/3)πr³</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip-box">
+                🏆 <strong>GPSC સુપરહિટ રેશિયો:</strong> સમાન ત્રિજ્યા અને ઊંચાઈ ધરાવતા <strong>શંકુ : અર્ધગોળો : નળાકાર</strong> ના ઘનફળનો ગુણોત્તર હંમેશા <strong>1 : 2 : 3</strong> થાય!
+            </div>
+        </article>
+
+        <!-- ૧૦. ભારતના મહાન ગણિતશાસ્ત્રીઓ -->
+        <article class="note-card c-amber full" data-cat="great">
+            <div class="card-head">
+                <div class="card-ico bg-amber"><i class="fa-solid fa-award"></i></div>
+                <h3>૧૦. ભારતના મહાન ગણિતશાસ્ત્રીઓ અને તેમની શોધ</h3>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ગણિતશાસ્ત્રી</th><th>પ્રખ્યાત ગ્રંથ / બિરુદ</th><th>મુખ્ય શોધ અને યોગદાન</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>બૌધાયન</strong></td><td>શુલ્બસૂત્ર</td><td>પાયથાગોરસ પહેલાં કાટકોણ ત્રિકોણનો પ્રમેય અને √2 ની આશરે કિંમત આપી.</td></tr>
+                        <tr><td><strong>આર્યભટ્ટ</strong></td><td>આર્યભટ્ટીયમ</td><td>શૂન્ય (0) ની સ્થાનકિંમત, <strong>π = 3.1416</strong>, ત્રિકોણમિતિ (જ્યા) અને પૃથ્વીનું પરિભ્રમણ.</td></tr>
+                        <tr><td><strong>બ્રહ્મગુપ્ત</strong></td><td>બ્રહ્મસ્ફુટસિદ્ધાંત</td><td>શૂન્યના ગણિતીય નિયમો, ઋણ સંખ્યાઓ અને ચક્રીય ચતુષ્કોણના ક્ષેત્રફળનું સૂત્ર.</td></tr>
+                        <tr><td><strong>ભાસ્કરાચાર્ય-૨</strong></td><td>સિદ્ધાંત શિરોમણી (લીલાવતી)</td><td>અનંત (∞) નો ખ્યાલ (a/0 = ∞), ચક્રવાલ પદ્ધતિ અને કલનશાસ્ત્ર (Calculus) નો પાયો.</td></tr>
+                        <tr><td><strong>શ્રીધરાચાર્ય</strong></td><td>પાટીગણિત</td><td>દ્વિઘાત સમીકરણના ઉકેલનું <strong>શ્રીધરાચાર્ય સૂત્ર</strong> અને ગોળાના ઘનફળનું સૂત્ર.</td></tr>
+                        <tr><td><strong>શ્રીનિવાસ રામાનુજન</strong></td><td>સંખ્યાઓના જાદુગર</td><td><strong>1729 સંખ્યા</strong>, અનંત શ્રેણી. <strong>૨૨ ડિસેમ્બર = રાષ્ટ્રીય ગણિત દિવસ</strong>.</td></tr>
+                        <tr><td><strong>ડી. આર. કાપરેકર</strong></td><td>મનોરંજક ગણિતના પિતા</td><td><strong>કાપરેકર અચળાંક (6174)</strong> ની શોધ.</td></tr>
+                        <tr><td><strong>પી. સી. મહાલનોબિસ</strong></td><td>ભારતીય આંકડાશાસ્ત્રના પિતા</td><td>ISI ની સ્થાપના, બીજી પંચવર્ષીય યોજના. <strong>૨૯ જૂન = રાષ્ટ્રીય આંકડાશાસ્ત્ર દિવસ</strong>.</td></tr>
+                        <tr><td><strong>શકુંતલા દેવી</strong></td><td>હ્યુમન કમ્પ્યુટર</td><td>૨૮ સેકન્ડમાં ૧૩-અંકના બે ગુણાકારનો ગિનિસ વર્લ્ડ રેકોર્ડ.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="footer-note">
+        Design &amp; Development: <strong>Nitesh Baria Web Developer</strong> | ગણિતનો મહા-ખજાનો (શોર્ટકટ ઈ-બુક)
+    </footer>
+</div>
+
+<script>
+let currentCat = "all";
+
+function switchTheme() {
+    const isDark = document.body.classList.toggle("dark-mode");
+    localStorage.setItem("magic_maths_theme", isDark ? "dark" : "light");
+    document.getElementById("themeIcon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    document.getElementById("themeText").innerText = isDark ? "લાઈટ મોડ" : "ડાર્ક મોડ";
+}
+
+function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll("#catPills .cat-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    filterNotes();
+}
+
+function filterNotes() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll("#notesGrid .note-card").forEach(card => {
+        const catMatch = currentCat === "all" || card.dataset.cat === currentCat;
+        const textMatch = !q || card.innerText.toLowerCase().includes(q);
+        card.style.display = (catMatch && textMatch) ? "flex" : "none";
+    });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("magic_maths_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("themeIcon").className = "fa-solid fa-sun";
+        document.getElementById("themeText").innerText = "લાઈટ મોડ";
+    }
+});
+</script>
+</body>
+</html>
