@@ -173,6 +173,7 @@
         .card-numbers::before { background: linear-gradient(90deg, #f59e0b, #ec4899); }
         .card-geom::before { background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4); }
         .card-notes::before { background: linear-gradient(90deg, #6366f1, #f59e0b); }
+        .card-reading::before { background: linear-gradient(90deg, #0d9488, #0284c7); }
         .card-games::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
         .card-marathon::before { background: linear-gradient(90deg, #10b981, #059669); }
 
@@ -194,6 +195,7 @@
         .icon-numbers { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3); }
         .icon-geom { background: linear-gradient(135deg, #ec4899, #8b5cf6); box-shadow: 0 6px 16px rgba(236, 72, 153, 0.32); }
         .icon-notes { background: linear-gradient(135deg, #4f46e5, #d97706); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.32); }
+        .icon-reading { background: linear-gradient(135deg, #0d9488, #0284c7); box-shadow: 0 6px 16px rgba(13, 148, 136, 0.32); }
         .icon-games { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3); }
         .icon-marathon { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3); }
 
@@ -298,6 +300,15 @@
         .btn-notes-go:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(217, 119, 6, 0.42);
+        }
+        .btn-reading-go {
+            background: linear-gradient(135deg, #0d9488, #0284c7);
+            color: white;
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+        }
+        .btn-reading-go:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.42);
         }
         .btn-coming-soon {
             background: var(--inner-box);
@@ -447,15 +458,32 @@
             </a>
         </article>
 
-        <!-- ૭. ફાસ્ટ ગેમ્સ -->
+        <!-- ૭. લેવલ ૧ થી ૨૫ ની સ્માર્ટ વાંચન નોટ્સ -->
+        <article class="hub-card card-reading">
+            <div>
+                <div class="card-top">
+                    <div class="card-icon icon-reading"><i class="fa-solid fa-book-bookmark"></i></div>
+                    <span class="status-badge badge-live"><i class="fa-solid fa-circle-check"></i> લાઈવ છે</span>
+                </div>
+                <div class="card-body" style="margin-top: 14px;">
+                    <h3>૭. લેવલ ૧ થી ૨૫ — સ્માર્ટ વાંચન નોટ્સ</h3>
+                    <p>ટેસ્ટ આપ્યા વગર પણ ગમે ત્યારે વાંચી શકાય! તમામ ૨૫ લેવલની શોર્ટકટ ટ્રિક્સ, સૂત્રો, એનિમેટેડ આકૃતિઓ, સર્ચ અને પ્રોગ્રેસ ટ્રેકર સાથે.</p>
+                </div>
+            </div>
+            <a href="maths-reading-notes.html" class="card-action-btn btn-reading-go">
+                <i class="fa-solid fa-book-open-reader"></i> તમામ ૨૫ લેવલ વાંચો
+            </a>
+        </article>
+
+        <!-- ૮. ફાસ્ટ ગેમ્સ -->
         <article class="hub-card card-games">
             <div>
                 <div class="card-top">
                     <div class="card-icon icon-games"><i class="fa-solid fa-gamepad"></i></div>
-                    <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૭</span>
+                    <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૯</span>
                 </div>
                 <div class="card-body" style="margin-top: 14px;">
-                    <h3>૭. ફાસ્ટ ગણિત ગેમ્સ</h3>
+                    <h3>૮. ફાસ્ટ ગણિત ગેમ્સ</h3>
                     <p>૬૦ સેકન્ડની ઝડપી સાદુરૂપ ચેલેન્જ અને વિભાજ્યતાની ચાવીઓની મજેદાર ગેમ, જેનાથી ગણતરીની ઝડપ અને આત્મવિશ્વાસ બંને વધે.</p>
                 </div>
             </div>
@@ -464,7 +492,7 @@
             </button>
         </article>
 
-        <!-- ૮. ટૂંકા & મેરેથોન ટેસ્ટ -->
+        <!-- ૯. ટૂંકા & મેરેથોન ટેસ્ટ -->
         <article class="hub-card card-marathon">
             <div>
                 <div class="card-top">
@@ -472,7 +500,7 @@
                     <span class="status-badge badge-soon"><i class="fa-solid fa-clock"></i> તબક્કો ૮</span>
                 </div>
                 <div class="card-body" style="margin-top: 14px;">
-                    <h3>૮. ટૂંકા ટેસ્ટ &amp; મેરેથોન</h3>
+                    <h3>૯. ટૂંકા ટેસ્ટ &amp; મેરેથોન</h3>
                     <p>૫ મિનિટના ઝડપી રિવિઝન ટેસ્ટ અને TET પરીક્ષાના અસલી માહોલ માટે ૫૦ થી ૧૦૦ પ્રશ્નોના મિક્સ મેરેથોન ટેસ્ટ.</p>
                 </div>
             </div>
