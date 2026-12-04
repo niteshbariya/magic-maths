@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ગણિત સ્માર્ટ નોટ્સ (લેવલ ૧ થી ૨૫) — સંપૂર્ણ વાંચન</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --code-bg: #eef2ff;
+      --code-text: #3730a3;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #263349;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --code-bg: #312e81;
+      --code-text: #e0e7ff;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: calc(16px * var(--font-scale));
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Top Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 28px 16px 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+    .progress-bar-wrap {
+      max-width: 420px;
+      margin: 14px auto 0;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .progress-text {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      padding: 10px 14px;
+    }
+    .toolbar {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 220px;
+      position: relative;
+    }
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+    .jump-select {
+      flex: 1 1 210px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Quick Level Pills */
+    .pills-container {
+      max-width: 980px;
+      margin: 14px auto 4px;
+      padding: 0 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 6px;
+    }
+    .lvl-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .lvl-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .lvl-pill.is-done {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+    body.dark .lvl-pill.is-done {
+      background: #14532d;
+      border-color: #22c55e;
+      color: #dcfce7;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 12px auto 60px;
+      padding: 0 14px;
+    }
+
+    /* Level Section Card */
+    .level-section {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 86px;
+    }
+    .level-header {
+      padding: 16px 18px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(16, 185, 129, 0.04));
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .level-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .level-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .done-check input {
+      accent-color: #10b981;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .level-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .level-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .toggle-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .level-section.collapsed .toggle-btn {
+      transform: rotate(180deg);
+    }
+    .level-section.collapsed .level-body {
+      display: none;
+    }
+    .level-section.collapsed .level-header {
+      border-bottom: none;
+    }
+
+    .level-body {
+      padding: 16px 18px 18px;
+    }
+
+    /* Reading Cards Inside */
+    .read-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .read-card:last-child {
+      margin-bottom: 0;
+    }
+    .read-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .read-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .read-card li {
+      margin-bottom: 7px;
+      font-size: 0.96rem;
+    }
+    .read-card li:last-child {
+      margin-bottom: 0;
+    }
+    .read-card code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    /* Keep SVG diagram boxes crisp light even in dark mode */
+    body.dark .geo-box,
+    body.dark .v3d-box,
+    body.dark .quad-box,
+    body.dark .stat-box,
+    body.dark .alg-box,
+    body.dark .age-box,
+    body.dark .pow-box,
+    body.dark .ser-box,
+    body.dark .unit-box {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.dark .geo-cap,
+    body.dark .v3d-cap,
+    body.dark .quad-cap,
+    body.dark .stat-cap,
+    body.dark .alg-cap,
+    body.dark .age-cap,
+    body.dark .pow-cap,
+    body.dark .ser-cap,
+    body.dark .unit-cap {
+      color: #1e293b !important;
+    }
+
+    /* Empty search state */
+    .no-result {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1.5px dashed var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Back to Top */
+    #topBtn {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      z-index: 200;
+    }
+
+    /* Print Friendly */
+    @media print {
+      .toolbar-wrap, .pills-container, #topBtn, .toggle-btn, .done-check, .progress-bar-wrap, .progress-text {
+        display: none !important;
+      }
+      body { background: #ffffff; color: #000000; }
+      .level-section {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .level-section.collapsed .level-body {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1><i class="fa-solid fa-book-open-reader"></i> ગણિત સ્માર્ટ નોટ્સ (લેવલ ૧ થી ૨૫)</h1>
+    <p>TET / TAT / GPSC માટે તમામ ૨૫ લેવલની શોર્ટકટ ટ્રિક્સ, સૂત્રો અને એનિમેટેડ આકૃતિઓ એક જ જગ્યાએ</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">વંચાયેલા લેવલ: 0 / 25</div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="ટોપિક, સૂત્ર કે લેવલ શોધો... (દા.ત. લ.સા.અ., વર્તુળ, વ્યાજ)">
+      </div>
+      <select class="jump-select" id="jumpSelect">
+        <option value="">-- સીધા લેવલ પર જાઓ (1 થી 25) --</option><option value="level-1">લેવલ 1: સંખ્યાઓની દુનિયા અને ભાગાકારની ચાવીઓ</option><option value="level-2">લેવલ 2: સાદુરૂપનો ટ્રાફિક નિયમ (VBODMAS)</option><option value="level-3">લેવલ 3: સંખ્યા પરિચય (ભાગ ૨): રોમન અંકો અને ગુણધર્મો</option><option value="level-4">લેવલ 4: લ.સા.અ. અને ગુ.સા.અ. — ગણિતના બે જિગરી દોસ્તો!</option><option value="level-5">લેવલ 5: અપૂર્ણાંક અને દશાંશની દુનિયા</option><option value="level-6">લેવલ 6: વર્ગ-ઘનનો જાદુ: ડબલ રોલ અને બાહુબલી પાવર!</option><option value="level-7">લેવલ 7: ટકાવારીનો જાદુ: ડિસ્કાઉન્ટ અને ૧૦૦ ની રમત!</option><option value="level-8">લેવલ 8: નફો-ખોટ અને વળતર: શેઠજીનો પાક્કો હિસાબ!</option><option value="level-9">લેવલ 9: સરેરાશ (Average): બધાને સરખે ભાગે વહેંચવાનો જાદુ!</option><option value="level-10">લેવલ 10: ગુણોત્તર અને પ્રમાણ: ભાગલા પાડવાની સ્માર્ટ ટ્રિક!</option><option value="level-11">લેવલ 11: વ્યાજની દુનિયા: સીધો ભાઈ (SI) vs સ્માર્ટ ભાઈ (CI)!</option><option value="level-12">લેવલ 12: સમય અને કાર્ય: MDH મસાલા અને લાડુની ટ્રિક!</option><option value="level-13">લેવલ 13: ટ્રેન, ઝડપ અને અંતર: એક્સપ્રેસ સ્પીડનો જાદુ!</option><option value="level-14">લેવલ 14: ક્ષેત્રફળ અને પરિમિતિ: ખેતરની વાડ અને ટાઇલ્સનો હિસાબ!</option><option value="level-15">લેવલ 15: ઘડિયાળ અને કેલેન્ડર: સમયના કાંટા અને વારનો જાદુ!</option><option value="level-16">લેવલ 16: કામ અને મહેનતાણું: જેટલું કામ, એટલો જ પગાર!</option><option value="level-17">લેવલ 17: ભૂમિતિની જાદુઈ દુનિયા: ખૂણા, રેખા અને વર્તુળ!</option><option value="level-18">લેવલ 18: ઘનફળ અને પૃષ્ઠફળ: 3D આકારોની જાદુઈ દુનિયા!</option><option value="level-19">લેવલ 19: ચતુષ્કોણનો પરિવાર: ૬ ભાઈઓ અને તેમના જાદુઈ વિકર્ણો!</option><option value="level-20">લેવલ 20: આંકડાશાસ્ત્ર અને સંભાવના: ગ્રાન્ડ ફિનાલે!</option><option value="level-21">લેવલ 21: બીજગણિત અને સમીકરણ: 'x' ને શોધવાનો જાદુ!</option><option value="level-22">લેવલ 22: ઉંમરના દાખલા: ટાઇમ મશીન અને ગુણોત્તરનો જાદુ!</option><option value="level-23">લેવલ 23: ઘાત અને ઘાતાંક: પાવર બૂસ્ટરનો જાદુ!</option><option value="level-24">લેવલ 24: શ્રેણી અને પેટર્ન: જાસૂસ બનીને છુપાયેલો અંક શોધો!</option><option value="level-25">લેવલ 25: માપન અને એકમ રૂપાંતરણ: એકમની જાદુઈ સીડી!</option>
+      </select>
+      <div class="btn-group">
+        <button class="tool-btn" type="button" onclick="changeFont(-0.08)" title="અક્ષર નાના કરો">A-</button>
+        <button class="tool-btn" type="button" onclick="changeFont(0.08)" title="અક્ષર મોટા કરો">A+</button>
+        <button class="tool-btn" type="button" id="expandAllBtn" onclick="toggleAll()"><i class="fa-solid fa-compress"></i> બધા બંધ</button>
+        <button class="tool-btn" type="button" onclick="toggleDark()"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <button class="tool-btn" type="button" onclick="window.print()" title="પ્રિન્ટ અથવા PDF સેવ કરો"><i class="fa-solid fa-print"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-container" aria-label="Level Quick Navigation">
+    <a href="#level-1" class="lvl-pill" data-lvl="1">લેવલ 1</a><a href="#level-2" class="lvl-pill" data-lvl="2">લેવલ 2</a><a href="#level-3" class="lvl-pill" data-lvl="3">લેવલ 3</a><a href="#level-4" class="lvl-pill" data-lvl="4">લેવલ 4</a><a href="#level-5" class="lvl-pill" data-lvl="5">લેવલ 5</a><a href="#level-6" class="lvl-pill" data-lvl="6">લેવલ 6</a><a href="#level-7" class="lvl-pill" data-lvl="7">લેવલ 7</a><a href="#level-8" class="lvl-pill" data-lvl="8">લેવલ 8</a><a href="#level-9" class="lvl-pill" data-lvl="9">લેવલ 9</a><a href="#level-10" class="lvl-pill" data-lvl="10">લેવલ 10</a><a href="#level-11" class="lvl-pill" data-lvl="11">લેવલ 11</a><a href="#level-12" class="lvl-pill" data-lvl="12">લેવલ 12</a><a href="#level-13" class="lvl-pill" data-lvl="13">લેવલ 13</a><a href="#level-14" class="lvl-pill" data-lvl="14">લેવલ 14</a><a href="#level-15" class="lvl-pill" data-lvl="15">લેવલ 15</a><a href="#level-16" class="lvl-pill" data-lvl="16">લેવલ 16</a><a href="#level-17" class="lvl-pill" data-lvl="17">લેવલ 17</a><a href="#level-18" class="lvl-pill" data-lvl="18">લેવલ 18</a><a href="#level-19" class="lvl-pill" data-lvl="19">લેવલ 19</a><a href="#level-20" class="lvl-pill" data-lvl="20">લેવલ 20</a><a href="#level-21" class="lvl-pill" data-lvl="21">લેવલ 21</a><a href="#level-22" class="lvl-pill" data-lvl="22">લેવલ 22</a><a href="#level-23" class="lvl-pill" data-lvl="23">લેવલ 23</a><a href="#level-24" class="lvl-pill" data-lvl="24">લેવલ 24</a><a href="#level-25" class="lvl-pill" data-lvl="25">લેવલ 25</a>
+  </nav>
+
+  <main class="container" id="levelsContainer">
+    
+    <section class="level-section" id="level-1" data-level="1">
+      <div class="level-header" onclick="toggleSection(1)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 1</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="1" onchange="toggleRead(1, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">સંખ્યાઓની દુનિયા અને ભાગાકારની ચાવીઓ</h2>
+          <p class="level-subtitle">અવિભાજ્ય સંખ્યાઓ, સ્થાનકિંમત અને ૨ થી ૧૧ ની વિભાજ્યતાની ચાવીઓ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 1">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-1">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-star" style="color:#f59e0b;"></i> ૧. સંખ્યાઓના VIP સભ્યો</h3>
+        <ul>
+          <li><strong>પ્રાકૃતિક સંખ્યા:</strong> જે ગણતરી માટે વપરાય (1, 2, 3...). સૌથી નાની <strong>1</strong>.</li>
+          <li><strong>પૂર્ણ સંખ્યા:</strong> પ્રાકૃતિક સંખ્યામાં '0' ઉમેરી દો. સૌથી નાની <strong>0</strong>.</li>
+          <li><strong>અવિભાજ્ય સંખ્યા (Prime):</strong> એવી જિદ્દી સંખ્યા જેના માત્ર બે જ ભાગ પડે—એક '1' અને બીજી 'પોતે'. (દા.ત. 2, 3, 5, 7, 11...).</li>
+          <li><strong>ખાસ યાદ રાખો:</strong> <strong>2</strong> એ સૌથી નાની અને <strong>એકમાત્ર બેકી</strong> અવિભાજ્ય સંખ્યા છે.</li>
+          <li><strong>1</strong> એ ન તો વિભાજ્ય છે કે ન તો અવિભાજ્ય (એ તટસ્થ છે).</li>
+          <li>1 થી 50 માં <strong>15</strong> અને 1 થી 100 માં કુલ <strong>25</strong> અવિભાજ્ય સંખ્યાઓ છે.</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-key" style="color:#10b981;"></i> ૨. ભાગાકારની જાદુઈ ચાવીઓ</h3>
+        <ul>
+          <li><strong>2 ની ચાવી:</strong> છેલ્લો અંક બેકી (0, 2, 4, 6, 8) હોય.</li>
+          <li><strong>3 ની ચાવી:</strong> બધા અંકોનો સરવાળો 3 ના ઘડિયામાં આવવો જોઈએ. (દા.ત. 417 → 4+1+7 = 12).</li>
+          <li><strong>4 ની ચાવી:</strong> માત્ર <strong>છેલ્લા બે અંક</strong> 4 વડે ભગાતા હોય. (દા.ત. 78<b>24</b>).</li>
+          <li><strong>5 ની ચાવી:</strong> છેલ્લો અંક 0 અથવા 5 હોય.</li>
+          <li><strong>6 ની ચાવી:</strong> સંખ્યા 2 અને 3 <strong>બંને</strong> વડે ભગાતી હોય.</li>
+          <li><strong>9 ની ચાવી:</strong> બધા અંકોનો સરવાળો 9 ના ઘડિયામાં આવવો જોઈએ.</li>
+          <li><strong>11 ની ચાવી:</strong> એકી સ્થાનના અંકો અને બેકી સ્થાનના અંકોના સરવાળાની બાદબાકી <strong>0 અથવા 11</strong> થાય. (દા.ત. 1331 → (1+3)-(3+1) = 0).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-2" data-level="2">
+      <div class="level-header" onclick="toggleSection(2)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 2</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="2" onchange="toggleRead(2, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">સાદુરૂપનો ટ્રાફિક નિયમ (VBODMAS)</h2>
+          <p class="level-subtitle">રેખાકૌંસ, કૌંસ, ભાગુસબા અને નિશાનીઓની રમત</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 2">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-2">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-traffic-light" style="color:#ef4444;"></i> ૧. VBODMAS નો ક્રમ (ઉપરથી નીચે)</h3>
+        <ul>
+          <li><strong>V — રેખાકૌંસ:</strong> સંખ્યાની ઉપરની આડી લીટી (દા.ત. <span style="text-decoration:overline;">5 - 2</span>). ગણતરી અહીંથી જ શરૂ થાય.</li>
+          <li><strong>B — કૌંસ:</strong> અંદરથી બહાર તરફ—પહેલાં નાનો <code>()</code>, પછી છગડિયો <code>{}</code> અને છેલ્લે મોટો <code>[]</code>.</li>
+          <li><strong>O — ના / ઘાત (Of):</strong> ગુજરાતીમાં <strong>'ના'</strong> એટલે ગુણાકાર, પણ એ <strong>ભાગાકાર કરતાં પહેલાં</strong> ગણાય!</li>
+          <li><strong>D અને M — ભાગાકાર (÷) અને ગુણાકાર (×):</strong> ડાબેથી જમણે જે પહેલાં આવે તે પહેલાં ગણાય.</li>
+          <li><strong>A અને S — સરવાળો (+) અને બાદબાકી (-):</strong> છેલ્લે સરવાળા-બાદબાકી કરો.</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-plus-minus" style="color:#3b82f6;"></i> ૨. નિશાનીઓની રમત</h3>
+        <ul>
+          <li><strong>ગુણાકારમાં:</strong> (-) × (-) = (+) અને (+) × (-) = (-).</li>
+          <li><strong>સરવાળા-બાદબાકીમાં:</strong> સરખી નિશાની હોય તો <strong>સરવાળો</strong> (દા.ત. -5 - 3 = -8).</li>
+          <li>અલગ નિશાની હોય તો <strong>બાદબાકી</strong> અને જવાબમાં <strong>મોટી સંખ્યાની નિશાની</strong> (દા.ત. -15 + 10 = -5).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-3" data-level="3">
+      <div class="level-header" onclick="toggleSection(3)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 3</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="3" onchange="toggleRead(3, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">સંખ્યા પરિચય (ભાગ ૨): રોમન અંકો અને ગુણધર્મો</h2>
+          <p class="level-subtitle">રોમન અંકો, વિરોધી-વ્યસ્ત, સંમેય-અસંમેય અને એકમનો અંક</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 3">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-3">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-landmark" style="color:#8b5cf6;"></i> ૧. રોમન અંકોના ૭ સ્તંભ</h3>
+        <ul>
+          <li><strong>I = 1</strong> | <strong>V = 5</strong> | <strong>X = 10</strong> | <strong>L = 50</strong> | <strong>C = 100</strong> | <strong>D = 500</strong> | <strong>M = 1000</strong></li>
+          <li><strong>નિયમ ૧:</strong> I, X, C, M વધુમાં વધુ <strong>૩ વાર</strong> જ લખી શકાય. (દા.ત. XXX = 30).</li>
+          <li><strong>નિયમ ૨:</strong> V, L અને D ક્યારેય <strong>પુનરાવર્તન (Repeat)</strong> થતા નથી.</li>
+          <li><strong>નિયમ ૩:</strong> મોટા અંકની <strong>ડાબી બાજુ</strong> નાનો અંક હોય તો <strong>બાદબાકી</strong> થાય (IV = 4, XL = 40, XC = 90, CD = 400). જમણી બાજુ હોય તો <strong>સરવાળો</strong> થાય (VI = 6, LX = 60).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-arrows-left-right" style="color:#10b981;"></i> ૨. વિરોધી, વ્યસ્ત અને સંમેય-અસંમેય</h3>
+        <ul>
+          <li><strong>તટસ્થ સંખ્યા:</strong> સરવાળા માટે <strong>0</strong> અને ગુણાકાર માટે <strong>1</strong>.</li>
+          <li><strong>વિરોધી સંખ્યા:</strong> માત્ર નિશાની બદલાય (દા.ત. 5 નો વિરોધી -5). બંનેનો સરવાળો હંમેશા <strong>0</strong> થાય.</li>
+          <li><strong>વ્યસ્ત સંખ્યા:</strong> અંશ અને છેદ ઉલટાઈ જાય (દા.ત. 3/4 નો વ્યસ્ત 4/3). બંનેનો ગુણાકાર હંમેશા <strong>1</strong> થાય. <strong>0 નો વ્યસ્ત મળતો નથી.</strong></li>
+          <li><strong>સંમેય vs અસંમેય:</strong> <strong>π (પાઈ), √2, √3</strong> એ અસંમેય સંખ્યા છે, જ્યારે <strong>22/7</strong> એ સંમેય સંખ્યા છે.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-4" data-level="4">
+      <div class="level-header" onclick="toggleSection(4)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 4</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="4" onchange="toggleRead(4, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">લ.સા.અ. અને ગુ.સા.અ. — ગણિતના બે જિગરી દોસ્તો!</h2>
+          <p class="level-subtitle">રમુજી ઉદાહરણો સાથે લ.સા.અ., ગુ.સા.અ. અને પરીક્ષાની શોર્ટકટ ટ્રિક્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 4">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-4">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-face-laugh-wink" style="color:#f59e0b;"></i> ૧. આ બંને ભાઈઓને ઓળખો!</h3>
+        <ul>
+          <li><strong>ગુ.સા.અ. (કંજૂસ કાકા):</strong> આમનું પૂરું નામ <em>ગુરુત્તમ સામાન્ય અવયવ</em>. આ કાકા બહુ પાક્કા છે—બંને સંખ્યામાં જે <strong>કોમન (સરખું)</strong> હોય, માત્ર એટલું જ લે! (દા.ત. ૧૨ લાડુ અને ૧૮ જલેબીના સરખા ભાગ પાડવા હોય, તો મોટામાં મોટું <strong>૬</strong> નું પેકેટ બને).</li>
+          <li><strong>લ.સા.અ. (દિલદાર મોટા ભાઈ):</strong> આમનું પૂરું નામ <em>લઘુત્તમ સામાન્ય અવયવી</em>. આ ભાઈ બધાને સાથે લઈને ચાલે! (દા.ત. બે ઘંટડીઓ ૪ અને ૬ મિનિટે વાગતી હોય, તો <strong>૧૨</strong> મિનિટે બંનેની મુલાકાત પાક્કી!).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> ૨. પરીક્ષામાં ક્યારે શું શોધવું? (જાદુઈ ચાવી)</h3>
+        <ul>
+          <li>દાખલામાં <strong>"મોટામાં મોટી સંખ્યા"</strong>, <strong>"મહત્તમ માપ"</strong> કે <strong>"સરખા ભાગ"</strong> લખ્યું હોય → આંખ બંધ કરીને <strong>ગુ.સા.અ.</strong> શોધો!</li>
+          <li>દાખલામાં <strong>"નાનામાં નાની સંખ્યા"</strong>, <strong>"ફરી ક્યારે એકસાથે વાગશે/મળશે"</strong> લખ્યું હોય → સીધો <strong>લ.સા.અ.</strong> શોધો!</li>
+          <li><strong>ગોલ્ડન સૂત્ર (TET નું ફેવરિટ):</strong> <code>પહેલી સંખ્યા × બીજી સંખ્યા = લ.સા.અ. × ગુ.સા.અ.</code></li>
+          <li><strong>ફ્રી ગિફ્ટ ટ્રિક:</strong> કોઈ પણ બે <strong>ક્રમિક સંખ્યા</strong> (જેમ કે ૧૪ અને ૧૫) અથવા બે <strong>અવિભાજ્ય સંખ્યા</strong> (જેમ કે ૩ અને ૫) નો ગુ.સા.અ. હંમેશા <strong>1</strong> જ હોય!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-5" data-level="5">
+      <div class="level-header" onclick="toggleSection(5)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 5</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="5" onchange="toggleRead(5, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">અપૂર્ણાંક અને દશાંશની દુનિયા</h2>
+          <p class="level-subtitle">શુદ્ધ-અશુદ્ધ અપૂર્ણાંક, ચોકડી ગુણાકારની ટ્રિક અને પોઈન્ટની રમત</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 5">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-5">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-pizza-slice" style="color:#f59e0b;"></i> ૧. અપૂર્ણાંકના પ્રકાર (પિઝાના ટુકડા!)</h3>
+        <ul>
+          <li><strong>શુદ્ધ અપૂર્ણાંક (Proper):</strong> ઉપરનો અંશ નાનો અને નીચેનો છેદ મોટો (દા.ત. <strong>3/5</strong>). આની કિંમત હંમેશા <strong>1 કરતાં નાની</strong> હોય.</li>
+          <li><strong>અશુદ્ધ અપૂર્ણાંક (Improper):</strong> ઉપરનો અંશ મોટો અને નીચેનો છેદ નાનો (દા.ત. <strong>7/4</strong>).</li>
+          <li><strong>મિશ્ર અપૂર્ણાંક:</strong> પૂર્ણાંક અને શુદ્ધ અપૂર્ણાંકની જોડી (દા.ત. <strong>1 પૂર્ણાંક 3/4</strong>).</li>
+          <li><strong>નાનો-મોટો ઓળખવાની જાદુઈ ટ્રિક:</strong> બે અપૂર્ણાંક વચ્ચે <strong>ચોકડી ગુણાકાર</strong> કરો! જે બાજુ ગુણાકાર મોટો, તે અપૂર્ણાંક મોટો. (દા.ત. 3/4 vs 5/6 → 3×6=18 અને 5×4=20, એટલે <strong>5/6</strong> મોટો!).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-circle-dot" style="color:#3b82f6;"></i> ૨. દશાંશ (પોઈન્ટ) ની રમત</h3>
+        <ul>
+          <li><strong>સરવાળા-બાદબાકીમાં:</strong> પોઈન્ટની નીચે જ પોઈન્ટ મૂકવો! (દા.ત. 5.40 - 2.75 = 2.65).</li>
+          <li><strong>ગુણાકારમાં:</strong> પહેલાં સાદો ગુણાકાર કરો, પછી બંને સંખ્યામાં પોઈન્ટ પછી કુલ જેટલા અંક હોય એટલા અંક ડાબી બાજુ ખસીને પોઈન્ટ મૂકો. (દા.ત. 0.2 × 0.3 = <strong>0.06</strong>).</li>
+          <li><strong>10, 100, 1000 વડે ગુણાકાર:</strong> જેટલા મીંડા હોય એટલા અંક પોઈન્ટ <strong>જમણી બાજુ</strong> ખસે. (ભાગાકારમાં <strong>ડાબી બાજુ</strong> ખસે).</li>
+          <li><strong>આવૃત દશાંશ ટ્રિક:</strong> પોઈન્ટ પછી જેટલા અંક પર લીટી (Bar) હોય, છેદમાં એટલા <strong>9</strong> મૂકી દો! (દા.ત. 0.333... = 3/9 = <strong>1/3</strong>).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-6" data-level="6">
+      <div class="level-header" onclick="toggleSection(6)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 6</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="6" onchange="toggleRead(6, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">વર્ગ-ઘનનો જાદુ: ડબલ રોલ અને બાહુબલી પાવર!</h2>
+          <p class="level-subtitle">૫ વાળી જાદુઈ ટ્રિક, 'નાલાયક અંકો' અને સેકન્ડોમાં વર્ગમૂળ-ઘનમૂળ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 6">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-6">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> ૧. વર્ગ (ડબલ રોલ) અને ઘન (બાહુબલી પાવર)</h3>
+        <ul>
+          <li><strong>વર્ગ (Square):</strong> સંખ્યાનો પોતાની જ સાથે <strong>ડબલ રોલ</strong> (દા.ત. 4² = 4 × 4 = 16).</li>
+          <li><strong>ઘન (Cube):</strong> સંખ્યાનો <strong>ત્રણ ગણો પાવર</strong> (દા.ત. 4³ = 4 × 4 × 4 = 64).</li>
+          <li><strong>૫ વાળી જાદુઈ ટ્રિક (૨ સેકન્ડમાં જવાબ!):</strong> જેના છેલ્લે <strong>5</strong> હોય (જેમ કે 35²), તો પહેલાં <strong>25</strong> લખી દો. હવે આગળના અંક (3) ને એના પછીના અંક (4) સાથે ગુણો: 3 × 4 = 12. જવાબ: <strong>1225</strong>!</li>
+          <li><strong>૪ નાલાયક અંકો (2, 3, 7, 8):</strong> કોઈ પણ પૂર્ણવર્ગ સંખ્યાના છેલ્લે ક્યારેય <strong>2, 3, 7 કે 8</strong> ન આવે! પરીક્ષામાં આ દેખાય એટલે તરત કેન્સલ!</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> ૨. વર્ગમૂળ અને ઘનમૂળની સ્માર્ટ ટ્રિક</h3>
+        <ul>
+          <li><strong>વર્ગમૂળ (√):</strong> બે-બે ની જોડી બનાવીને બહાર કાઢો. (દા.ત. √100 = 10, બે મીંડાનું એક મીંડું થાય!).</li>
+          <li><strong>ઘનમૂળ (∛):</strong> ત્રણ-ત્રણ ની જોડી બનાવીને બહાર કાઢો. (દા.ત. ∛1000 = 10, ત્રણ મીંડાનું એક મીંડું થાય!).</li>
+          <li><strong>પોઈન્ટનો નિયમ:</strong> વર્ગમૂળમાં પોઈન્ટ પછીના અંકો <strong>અડધા</strong> થઈ જાય (√0.09 = <strong>0.3</strong>), અને ઘનમૂળમાં <strong>ત્રીજા ભાગના</strong> થઈ જાય (∛0.008 = <strong>0.2</strong>).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-7" data-level="7">
+      <div class="level-header" onclick="toggleSection(7)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 7</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="7" onchange="toggleRead(7, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ટકાવારીનો જાદુ: ડિસ્કાઉન્ટ અને ૧૦૦ ની રમત!</h2>
+          <p class="level-subtitle">મીંડા કાપો ટ્રિક, ૧૦% વાળો જુગાડ અને પરીક્ષાના ફેવરિટ દાખલા</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 7">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-7">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-percent" style="color:#10b981;"></i> ૧. ટકાવારીની ૩ સુપર-ફાસ્ટ ટ્રિક્સ</h3>
+        <ul>
+          <li><strong>મીંડા કાપો ટ્રિક:</strong> બંને સંખ્યામાં છેલ્લે શૂન્ય હોય, તો ૨ મીંડા કાપીને સીધો ગુણાકાર કરો! (દા.ત. 40 ના 30% → 4 × 3 = <strong>12</strong>).</li>
+          <li><strong>૧૦% અને ૧% નો જુગાડ:</strong> કોઈ પણ સંખ્યાના <strong>10%</strong> શોધવા છેલ્લેથી ૧ અંક પહેલાં પોઈન્ટ મૂકો (600 ના 10% = <strong>60</strong>). અને <strong>1%</strong> માટે ૨ અંક પહેલાં પોઈન્ટ મૂકો (600 ના 1% = <strong>6</strong>).</li>
+          <li><strong>અદલા-બદલી જાદુ:</strong> <code>A ના B% = B ના A%</code>. (દા.ત. 25 ના 16% શોધવા અઘરા લાગે, તો 16 ના 25% શોધી લો—એટલે ચોથો ભાગ = <strong>4</strong>!).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-tags" style="color:#f59e0b;"></i> ૨. VIP અપૂર્ણાંક અને + - ની જાદુઈ ફોર્મ્યુલા</h3>
+        <ul>
+          <li><strong>યાદ રાખવા જેવા VIP:</strong> 50% = <strong>1/2</strong> | 25% = <strong>1/4</strong> | 20% = <strong>1/5</strong> | 12.5% = <strong>1/8</strong> | 10% = <strong>1/10</strong>.</li>
+          <li><strong>વધારો-ઘટાડો ટ્રિક:</strong> કોઈ ભાવ પહેલાં <strong>x% વધે</strong> અને પછી <strong>x% ઘટે</strong>, તો હંમેશા <strong>(x² / 100)% નો ઘટાડો</strong> જ થાય! (દા.ત. 10% વધે ને 10% ઘટે → (10×10)/100 = <strong>1% ઘટાડો</strong>).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-8" data-level="8">
+      <div class="level-header" onclick="toggleSection(8)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 8</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="8" onchange="toggleRead(8, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">નફો-ખોટ અને વળતર: શેઠજીનો પાક્કો હિસાબ!</h2>
+          <p class="level-subtitle">મૂળ કિંમત, ડિસ્કાઉન્ટ, 'બાય 3 ગેટ 1 ફ્રી' અને બેઈમાન દુકાનદારની ટ્રિક્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 8">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-8">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-store" style="color:#f59e0b;"></i> ૧. શેઠજીના બે ગોલ્ડન નિયમો</h3>
+        <ul>
+          <li><strong>નફો અને ખોટ:</strong> ગણતરી હંમેશા <strong>મૂળ કિંમત (ખરીદ કિંમત)</strong> પર જ થાય! (ખરીદ્યા પછી રિપેરિંગ કે ભાડું ખર્ચો, તો તે પણ મૂળ કિંમતમાં ઉમેરાય).</li>
+          <li><strong>વળતર (Discount):</strong> ડિસ્કાઉન્ટ હંમેશા <strong>છાપેલી કિંમત (MRP)</strong> પર જ અપાય.</li>
+          <li><strong>સમાન વેચાણ કિંમતની ટ્રિક:</strong> બે વસ્તુ સરખા ભાવે વેચાય અને એક પર <strong>x% નફો</strong> તથા બીજી પર <strong>x% ખોટ</strong> જાય, તો આખા સોદામાં હંમેશા <strong>(x² / 100)% ખોટ</strong> જ થાય!</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-tags" style="color:#10b981;"></i> ૨. શોપિંગ અને પરીક્ષાની જાદુઈ ટ્રિક્સ</h3>
+        <ul>
+          <li><strong>ક્રમિક વળતર (Successive Discount):</strong> A% અને B% ના બે ડિસ્કાઉન્ટ એટલે સીધો સરવાળો નહીં! સાચું સૂત્ર: <code>A + B - (A × B) / 100</code>.</li>
+          <li><strong>'Buy 3 Get 1 Free' ટ્રિક:</strong> ડિસ્કાઉન્ટ% = <code>(મફત વસ્તુ ÷ હાથમાં આવેલી કુલ વસ્તુ) × 100</code>. (અહીં 1/4 = <strong>25%</strong>).</li>
+          <li><strong>બેઈમાન દુકાનદાર ટ્રિક:</strong> ઓછું તોલે ત્યારે નફો% = <code>(ઓછું તોલેલું વજન ÷ ખરેખર આપેલું વજન) × 100</code>.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-9" data-level="9">
+      <div class="level-header" onclick="toggleSection(9)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 9</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="9" onchange="toggleRead(9, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">સરેરાશ (Average): બધાને સરખે ભાગે વહેંચવાનો જાદુ!</h2>
+          <p class="level-subtitle">વચ્ચેની સંખ્યાની ટ્રિક, ક્રિકેટ રન, શિક્ષકની ઉંમર અને અવર-જવરની ઝડપ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 9">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-9">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-scale-balanced" style="color:#f59e0b;"></i> ૧. સરેરાશ એટલે શું? (લાડુ વહેંચવાની રીત!)</h3>
+        <ul>
+          <li><strong>મૂળ સૂત્ર:</strong> <code>સરેરાશ = બધી સંખ્યાઓનો સરવાળો ÷ કુલ સંખ્યા</code>.</li>
+          <li><strong>સરવાળો શોધવાની ચાવી:</strong> <code>કુલ સરવાળો = સરેરાશ × કુલ સંખ્યા</code>. (આ સૂત્ર અડધા દાખલા ચપટીમાં ઉકેલી દેશે!).</li>
+          <li><strong>વચ્ચેની સંખ્યાનો જાદુ:</strong> જો સંખ્યાઓ વચ્ચેનો તફાવત સરખો હોય (દા.ત. 2, 4, 6, 8, 10), તો <strong>બરાબર વચ્ચેની સંખ્યા (6)</strong> જ સરેરાશ હોય! અથવા <code>(પહેલી + છેલ્લી) ÷ 2</code> કરી દો.</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> ૨. TET/TAT ના ફેવરિટ શોર્ટકટ્સ</h3>
+        <ul>
+          <li><strong>નવો સભ્ય આવે (શિક્ષક/ખેલાડી):</strong> જો બધાની સરેરાશ વધે, તો નવા સભ્યની કિંમત = <code>જૂની સરેરાશ + (કુલ નવી સંખ્યા × સરેરાશમાં વધારો)</code>.</li>
+          <li><strong>બધામાં સરખો ફેરફાર:</strong> દરેક સંખ્યામાં 5 ઉમેરો તો સરેરાશ પણ 5 વધી જાય! (બાદબાકી, ગુણાકાર કે ભાગાકારમાં પણ સરેરાશમાં એ જ ફેરફાર થાય).</li>
+          <li><strong>જવા-આવવાની સરેરાશ ઝડપ:</strong> સરખું અંતર <strong>x</strong> અને <strong>y</strong> ઝડપે કાપો, તો સરેરાશ ઝડપ = <code>(2 × x × y) ÷ (x + y)</code>.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-10" data-level="10">
+      <div class="level-header" onclick="toggleSection(10)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 10</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="10" onchange="toggleRead(10, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ગુણોત્તર અને પ્રમાણ: ભાગલા પાડવાની સ્માર્ટ ટ્રિક!</h2>
+          <p class="level-subtitle">ઊંધો N જાદુ, મધ્યમ પ્રમાણપદ, મિશ્રણ અને સિક્કાના દાખલા</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 10">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-10">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-divide" style="color:#f59e0b;"></i> ૧. ગુણોત્તરના પાક્કા નિયમો અને જાદુ</h3>
+        <ul>
+          <li><strong>એકમ સરખા રાખો:</strong> ગુણોત્તર હંમેશા <strong>સરખા એકમો</strong> વચ્ચે જ થાય (રૂપિયા સાથે પૈસા ન ચાલે, પહેલાં બંનેને પૈસામાં ફેરવો!). ગુણોત્તરને કોઈ એકમ હોતો નથી.</li>
+          <li><strong>ઊંધો N (N) ટ્રિક:</strong> જો A:B = 2:3 અને B:C = 4:5 હોય, તો ઉપર-નીચે અને ચોકડી ગુણાકાર કરો → <code>(2×4) : (3×4) : (3×5) = 8 : 12 : 15</code>.</li>
+          <li><strong>અદલા-બદલી ટ્રિક:</strong> જો <code>2A = 3B</code> હોય, તો સીધા અંક બદલી નાખો → <strong>A : B = 3 : 2</strong>!</li>
+          <li><strong>છુપાવો ટ્રિક:</strong> જો <code>2A = 3B = 4C</code> હોય, તો જેની કિંમત શોધવી હોય તેને આંગળીથી છુપાવી બાકીના બેનો ગુણાકાર કરો! (A = 3×4=12, B = 2×4=8, C = 2×3=6 → <strong>6 : 4 : 3</strong>).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-scale-unbalanced" style="color:#10b981;"></i> ૨. પ્રમાણપદના ૩ VIP સૂત્રો (TET ફેવરિટ)</h3>
+        <ul>
+          <li><strong>પ્રમાણનો નિયમ (a : b :: c : d):</strong> <code>અંતિમ પદોનો ગુણાકાર (a × d) = મધ્યમ પદોનો ગુણાકાર (b × c)</code>.</li>
+          <li><strong>મધ્યમ પ્રમાણપદ (Mean):</strong> a અને b નું મધ્યમ પ્રમાણપદ = <strong>√(a × b)</strong>. (દા.ત. 4 અને 9 નું = √36 = <strong>6</strong>).</li>
+          <li><strong>તૃતીય પ્રમાણપદ (Third):</strong> a અને b નું તૃતીય પ્રમાણપદ = <strong>b² / a</strong>.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-11" data-level="11">
+      <div class="level-header" onclick="toggleSection(11)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 11</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="11" onchange="toggleRead(11, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">વ્યાજની દુનિયા: સીધો ભાઈ (SI) vs સ્માર્ટ ભાઈ (CI)!</h2>
+          <p class="level-subtitle">પૈસા ડબલ થવાની ટ્રિક, ૨ વર્ષનો તફાવત અને વ્યાજનું પણ વ્યાજ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 11">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-11">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-coins" style="color:#f59e0b;"></i> ૧. બે ભાઈઓનો ફરક સમજો!</h3>
+        <ul>
+          <li><strong>સાદું વ્યાજ (સીધો ભાઈ):</strong> સૂત્ર <code>I = (P × R × N) / 100</code>. આ ભાઈ બહુ સીધો છે—દર વર્ષે વ્યાજ <strong>સરખું જ</strong> રહે! (વ્યાજમુદ્દલ A = P + I).</li>
+          <li><strong>ચક્રવૃદ્ધિ વ્યાજ (સ્માર્ટ ભાઈ):</strong> આમાં <strong>'વ્યાજનું પણ વ્યાજ'</strong> લાગે! (ખાસ નોંધ: <strong>પહેલા ૧ વર્ષ માટે</strong> સાદું અને ચક્રવૃદ્ધિ વ્યાજ હંમેશા <strong>સરખું જ</strong> હોય!).</li>
+          <li><strong>અર્ધવાર્ષિક (દર ૬ મહિને) વ્યાજ:</strong> જ્યારે ૬ મહિને વ્યાજ ગણાય, ત્યારે <strong>દર અડધો (R/2)</strong> અને <strong>સમય બમણો (2N)</strong> કરી દેવો!</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#10b981;"></i> ૨. TET/TAT ના ૩ સુપર-ફાસ્ટ શોર્ટકટ્સ</h3>
+        <ul>
+          <li><strong>પૈસા ડબલ થવાની ટ્રિક (સાદું વ્યાજ):</strong> પૈસા <strong>2 ગણા</strong> થાય તો <code>100 ÷ આપેલી સંખ્યા</code> કરો. <strong>3 ગણા</strong> થાય તો <code>200 ÷ આપેલી સંખ્યા</code> કરો!</li>
+          <li><strong>૨ વર્ષના CI અને SI નો તફાવત:</strong> <code>તફાવત = (P × R × R) / 10000</code>. (બસ, ૨ સેકન્ડમાં જવાબ!).</li>
+          <li><strong>૨ વર્ષનું ચક્રવૃદ્ધિ વ્યાજ (ટકા ટ્રિક):</strong> <code>R + R + (R × R)/100</code>. (દા.ત. 10% લેખે 2 વર્ષનું કુલ CI = 10 + 10 + 1 = <strong>21%</strong>!).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-12" data-level="12">
+      <div class="level-header" onclick="toggleSection(12)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 12</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="12" onchange="toggleRead(12, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">સમય અને કાર્ય: MDH મસાલા અને લાડુની ટ્રિક!</h2>
+          <p class="level-subtitle">સાથે કામ કરવાના શોર્ટકટ્સ, નળ-ટાંકી અને સૈનિકોના ભોજનના દાખલા</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 12">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-12">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-hammer" style="color:#f59e0b;"></i> ૧. સમય અને કાર્યની ૩ જાદુઈ ટ્રિક્સ</h3>
+        <ul>
+          <li><strong>સાથે કામ કરવાની ટ્રિક:</strong> A એકલો <strong>x</strong> દિવસમાં અને B એકલો <strong>y</strong> દિવસમાં કામ કરે, તો બંને સાથે મળીને = <code>(x × y) ÷ (x + y)</code> દિવસમાં પૂરું કરે!</li>
+          <li><strong>એકલાનું કામ શોધવું (અથવા નળ ખાલી કરે):</strong> તો નીચે પ્લસની જગ્યાએ માઇનસ કરી દો → <code>(x × y) ÷ (મોટી - નાની)</code>.</li>
+          <li><strong>MDH મસાલા સૂત્ર:</strong> <code>M₁ × D₁ × H₁ = M₂ × D₂ × H₂</code> (જ્યાં M = માણસો, D = દિવસ, H = કલાક).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-cookie-bite" style="color:#10b981;"></i> ૨. લાડુ ખાવાની ટ્રિક (LCM મેથડ)</h3>
+        <ul>
+          <li><strong>કુલ કામ = લ.સા.અ. (લાડુ):</strong> ધારો કે A 10 દિવસમાં અને B 15 દિવસમાં કામ કરે, તો કુલ <strong>30 લાડુ</strong> (લ.સા.અ.) ખાવાના છે!</li>
+          <li>A રોજના <strong>3 લાડુ</strong> (30÷10) અને B રોજના <strong>2 લાડુ</strong> (30÷15) ખાય.</li>
+          <li>બંને સાથે બેસે તો રોજના <strong>5 લાડુ</strong> ખાય → 30 લાડુ ખાતા <strong>30 ÷ 5 = 6 દિવસ</strong> લાગે! (પગાર પણ હંમેશા <strong>કાર્યક્ષમતા એટલે કે લાડુના પ્રમાણમાં</strong> જ વહેંચાય!).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-13" data-level="13">
+      <div class="level-header" onclick="toggleSection(13)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 13</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="13" onchange="toggleRead(13, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ટ્રેન, ઝડપ અને અંતર: એક્સપ્રેસ સ્પીડનો જાદુ!</h2>
+          <p class="level-subtitle">5/18 ની શોર્ટકટ, પ્લેટફોર્મ-થાંભલો, સાપેક્ષ ઝડપ અને હોડી-પ્રવાહ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 13">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-13">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-train" style="color:#f59e0b;"></i> ૧. 5/18 નો જાદુ (૧૮ અને ૫ નો ઘડિયો!)</h3>
+        <ul>
+          <li><strong>મૂળ સૂત્ર:</strong> <code>અંતર = ઝડપ × સમય</code> | <code>ઝડપ = અંતર ÷ સમય</code> | <code>સમય = અંતર ÷ ઝડપ</code>.</li>
+          <li><strong>km/h → m/s (નાનામાં જવું):</strong> <strong>5/18</strong> વડે ગુણો!</li>
+          <li><strong>m/s → km/h (મોટામાં જવું):</strong> <strong>18/5</strong> વડે ગુણો!</li>
+          <li><strong>ઘડિયાની સુપર ટ્રિક:</strong> 18 km/h = <strong>5 m/s</strong> | 36 km/h = <strong>10 m/s</strong> | 54 km/h = <strong>15 m/s</strong> | 72 km/h = <strong>20 m/s</strong> | 90 km/h = <strong>25 m/s</strong>! (ગણતરી કર્યા વગર જ જવાબ!).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-arrows-left-right-to-line" style="color:#10b981;"></i> ૨. ટ્રેન, સાપેક્ષ ઝડપ અને હોડી-પ્રવાહ</h3>
+        <ul>
+          <li><strong>થાંભલો કે ઊભેલો માણસ:</strong> કુલ અંતર = <strong>માત્ર ટ્રેનની લંબાઈ</strong>.</li>
+          <li><strong>પ્લેટફોર્મ, પુલ કે બીજી ટ્રેન:</strong> કુલ અંતર = <strong>બંનેની લંબાઈનો સરવાળો</strong>.</li>
+          <li><strong>સાપેક્ષ ઝડપ:</strong> બે ટ્રેન <strong>સામસામે (વિરુદ્ધ દિશામાં)</strong> આવે તો ઝડપનો <strong>સરવાળો (+)</strong> અને <strong>એક જ દિશામાં</strong> જાય તો <strong>બાદબાકી (-)</strong> કરો!</li>
+          <li><strong>હોડી અને પ્રવાહ:</strong> પ્રવાહની દિશામાં ઝડપ <strong>વધે (હોડી + પ્રવાહ)</strong> અને વિરુદ્ધ દિશામાં <strong>ઘટે (હોડી - પ્રવાહ)</strong>.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-14" data-level="14">
+      <div class="level-header" onclick="toggleSection(14)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 14</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="14" onchange="toggleRead(14, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ક્ષેત્રફળ અને પરિમિતિ: ખેતરની વાડ અને ટાઇલ્સનો હિસાબ!</h2>
+          <p class="level-subtitle">ચોરસ, લંબચોરસ, ત્રિકોણ અને વર્તુળની જાદુઈ 7-44-154 ટ્રિક</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 14">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-14">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-vector-square" style="color:#f59e0b;"></i> ૧. પરિમિતિ (વાડ) vs ક્ષેત્રફળ (ટાઇલ્સ)</h3>
+        <ul>
+          <li><strong>પરિમિતિ (Perimeter):</strong> આકૃતિની <strong>બહારની કિનારી</strong> (ખેતરની ફરતે વાડ કરવી). એકમ: મીટર/સેમી.</li>
+          <li><strong>ક્ષેત્રફળ (Area):</strong> આકૃતિની <strong>અંદરની જગ્યા</strong> (રૂમમાં ટાઇલ્સ બેસાડવી). એકમ: ચો.મી./ચો.સેમી.</li>
+          <li><strong>ચોરસ (બાજુ = a):</strong> પરિમિતિ = <code>4a</code> | ક્ષેત્રફળ = <code>a²</code> (અથવા વિકર્ણ² ÷ 2).</li>
+          <li><strong>લંબચોરસ (l, b):</strong> પરિમિતિ = <code>2(l + b)</code> | ક્ષેત્રફળ = <code>l × b</code>.</li>
+          <li><strong>ત્રિકોણ:</strong> ક્ષેત્રફળ = <code>1/2 × પાયો × વેધ</code>.</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-circle-notch" style="color:#10b981;"></i> ૨. વર્તુળનો સુપર જાદુ (7 - 44 - 154 ટ્રિક!)</h3>
+        <ul>
+          <li><strong>વર્તુળના સૂત્રો:</strong> પરિઘ = <code>2πr</code> | ક્ષેત્રફળ = <code>πr²</code> (જ્યાં π = 22/7).</li>
+          <li><strong>જાદુઈ નંબર (7 - 44 - 154):</strong> જો ત્રિજ્યા <strong>r = 7</strong> હોય, તો પરિઘ હંમેશા <strong>44</strong> અને ક્ષેત્રફળ હંમેશા <strong>154</strong> જ થાય!</li>
+          <li><strong>ડબલ પાવર ટ્રિક:</strong> ત્રિજ્યા <strong>2 ગણી (14)</strong> થાય, તો પરિઘ 2 ગણો (<strong>88</strong>), પણ ક્ષેત્રફળ <strong>2² = 4 ગણું (154 × 4 = 616)</strong> થાય!</li>
+          <li><strong>બાજુમાં ફેરફાર (%):</strong> ચોરસ કે વર્તુળની બાજુ/ત્રિજ્યા <strong>x%</strong> વધે, તો ક્ષેત્રફળ <code>x + x + (x²/100)%</code> વધે!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-15" data-level="15">
+      <div class="level-header" onclick="toggleSection(15)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 15</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="15" onchange="toggleRead(15, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ઘડિયાળ અને કેલેન્ડર: સમયના કાંટા અને વારનો જાદુ!</h2>
+          <p class="level-subtitle">અરીસામાં સમય, કાંટા વચ્ચેનો ખૂણો, લિપ વર્ષ અને વધારાના દિવસોની ટ્રિક</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 15">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-15">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-clock" style="color:#f59e0b;"></i> ૧. ઘડિયાળના ૩ સુપર-ફાસ્ટ જાદુ</h3>
+        <ul>
+          <li><strong>અરીસામાં સમય (Mirror Image):</strong> આપેલા સમયને <strong>11:60</strong> માંથી બાદ કરો! (જો 12 વાગ્યાનો સમય હોય, તો <strong>23:60</strong> માંથી બાદ કરો).</li>
+          <li><strong>કાંટા વચ્ચેનો ખૂણો (Angle):</strong> <code>ખૂણો = |(30 × કલાક) - (5.5 × મિનિટ)|</code>. (બસ, ૨ સેકન્ડમાં જવાબ!).</li>
+          <li><strong>કાંટાની મુલાકાત (૧૨ કલાકમાં):</strong> બંને કાંટા <strong>11 વાર</strong> ભેગા (0°) થાય, <strong>11 વાર</strong> સામસામે (180°) થાય અને <strong>22 વાર</strong> કાટખૂણો (90°) બનાવે! (૨૪ કલાકમાં આ બધું બમણું થઈ જાય).</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-calendar-days" style="color:#10b981;"></i> ૨. કેલેન્ડર અને લિપ વર્ષની ટ્રિક</h3>
+        <ul>
+          <li><strong>લિપ વર્ષ (Leap Year):</strong> સામાન્ય વર્ષને <strong>4</strong> વડે અને શતાબ્દી વર્ષ (જેમ કે 1900, 2000) ને <strong>400</strong> વડે નિઃશેષ ભગાય તો જ લિપ વર્ષ!</li>
+          <li><strong>વધારાના દિવસો (Odd Days):</strong> સાદા વર્ષમાં (365 દિવસ) <strong>1</strong> વધારાનો દિવસ અને લિપ વર્ષમાં (366 દિવસ) <strong>2</strong> વધારાના દિવસો હોય.</li>
+          <li><strong>પહેલો અને છેલ્લો દિવસ:</strong> સાદા વર્ષનો <strong>પહેલો (1 જાન્યુ.) અને છેલ્લો (31 ડિસે.)</strong> દિવસ હંમેશા <strong>સરખો</strong> હોય! લિપ વર્ષમાં છેલ્લો દિવસ <strong>+1 વાર</strong> આગળ હોય.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-16" data-level="16">
+      <div class="level-header" onclick="toggleSection(16)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 16</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="16" onchange="toggleRead(16, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">કામ અને મહેનતાણું: જેટલું કામ, એટલો જ પગાર!</h2>
+          <p class="level-subtitle">પગાર વહેંચણીના ગોલ્ડન નિયમો, કોન્ટ્રાક્ટ અને રજાના દંડવાળા દાખલા</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 16">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-16">
+        <div class="read-card">
+        <h3><i class="fa-solid fa-money-bill-wave" style="color:#10b981;"></i> ૧. પગાર વહેંચણીના ૨ ગોલ્ડન નિયમો</h3>
+        <ul>
+          <li><strong>નિયમ ૧ (સાથે શરૂ કરીને સાથે પૂરું કરે):</strong> જો બધાએ સરખા દિવસ કામ કર્યું હોય, તો પગાર હંમેશા તેમની <strong>કાર્યક્ષમતા (૧ દિવસના લાડુ)</strong> ના પ્રમાણમાં વહેંચાય! (યાદ રાખો: જે ઓછા દિવસ લે, એની ઝડપ વધારે અને પગાર પણ વધારે!).</li>
+          <li><strong>નિયમ ૨ (કોઈ વચ્ચેથી કામ છોડી દે):</strong> તો પગાર <strong>દરેક વ્યક્તિએ કુલ કેટલું કામ (કેટલા લાડુ) કર્યું</strong> તેના આધારે વહેંચાય! <code>ભાગ = (કરેલું કામ ÷ કુલ કામ) × કુલ પગાર</code>.</li>
+        </ul>
+      </div>
+      <div class="read-card">
+        <h3><i class="fa-solid fa-handshake" style="color:#f59e0b;"></i> ૨. કોન્ટ્રાક્ટ અને રજાના દંડની જાદુઈ ટ્રિક</h3>
+        <ul>
+          <li><strong>મજૂરીનું MDH સૂત્ર:</strong> <code>(M₁ × D₁) ÷ W₁ = (M₂ × D₂) ÷ W₂</code> (જ્યાં W એટલે કુલ પગાર/મહેનતાણું!).</li>
+          <li><strong>રજાનો દંડ ટ્રિક:</strong> કામ પર આવે તો ₹200 મળે અને રજા પાડે તો ₹50 કપાય → એટલે 1 રજા પાડવાથી કુલ <strong>200 + 50 = ₹250</strong> નું નુકસાન થાય! બસ, કુલ નુકસાનને 250 વડે ભાગી દો એટલે રજાના દિવસ મળી જાય!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-17" data-level="17">
+      <div class="level-header" onclick="toggleSection(17)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 17</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="17" onchange="toggleRead(17, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ભૂમિતિની જાદુઈ દુનિયા: ખૂણા, રેખા અને વર્તુળ!</h2>
+          <p class="level-subtitle">એનિમેટેડ આકૃતિઓ સાથે ખૂણાના પ્રકાર, Z-F-C નો જાદુ, ત્રિકોણ અને વર્તુળના પ્રમેય</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 17">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-17">
+        <style>
+        .geo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+        .geo-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .geo-box svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+        .geo-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes geoSweep { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(-135deg); } }
+        @keyframes geoPulse { 0%, 100% { opacity: 0.35; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.06); } }
+        @keyframes geoDrawZ { 0% { stroke-dashoffset: 260; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 260; } }
+        @keyframes geoGlow { 0%, 100% { filter: drop-shadow(0 0 2px #f59e0b); opacity: 0.7; } 50% { filter: drop-shadow(0 0 8px #f59e0b); opacity: 1; } }
+        @keyframes geoSpin { from { stroke-dashoffset: 314; } to { stroke-dashoffset: 0; } }
+        .geo-ray { transform-origin: 110px 100px; animation: geoSweep 4s ease-in-out infinite; }
+        .geo-z-path { stroke-dasharray: 260; animation: geoDrawZ 4s ease-in-out infinite; }
+        .geo-pulse { transform-box: fill-box; transform-origin: center; animation: geoPulse 2.2s ease-in-out infinite; }
+        .geo-glow { animation: geoGlow 2s ease-in-out infinite; }
+        .geo-circle-draw { stroke-dasharray: 314; animation: geoSpin 3.5s ease-in-out infinite alternate; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-compass-drafting" style="color:#f59e0b;"></i> ૧. ખૂણાઓનો પરિવાર (એનિમેટેડ દર્શન!)</h3>
+        <ul>
+          <li><strong>લઘુકોણ (&lt; 90°)</strong> | <strong>કાટકોણ (= 90°)</strong> | <strong>ગુરુકોણ (90° થી 180°)</strong> | <strong>સરળકોણ (= 180°)</strong>.</li>
+          <li><strong>કોટિકોણ (Complementary):</strong> જે બે ખૂણાનો સરવાળો <strong>90°</strong> થાય. (ટ્રિક: 'કો' = 90°).</li>
+          <li><strong>પૂરકકોણ (Supplementary) &amp; રૈખિક જોડ:</strong> જે બે ખૂણાનો સરવાળો <strong>180°</strong> થાય.</li>
+        </ul>
+        <div class="geo-grid">
+          <div class="geo-box">
+            <svg viewBox="0 0 220 125">
+              <line x1="25" y1="100" x2="195" y2="100" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+              <line x1="110" y1="100" x2="190" y2="100" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="110" y1="100" x2="110" y2="25" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3"/>
+              <rect x="110" y="88" width="12" height="12" fill="none" stroke="#10b981" stroke-width="2" class="geo-glow"/>
+              <line x1="110" y1="100" x2="185" y2="100" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" class="geo-ray"/>
+              <circle cx="110" cy="100" r="5" fill="#1e293b"/>
+              <text x="150" y="80" font-size="11" fill="#10b981" font-weight="bold">લઘુ (&lt;90°)</text>
+              <text x="98" y="18" font-size="11" fill="#0f172a" font-weight="bold">90°</text>
+              <text x="20" y="75" font-size="11" fill="#ef4444" font-weight="bold">ગુરુ (&gt;90°)</text>
+            </svg>
+            <div class="geo-cap">ફરતો ખૂણો: લઘુ → કાટ → ગુરુકોણ</div>
+          </div>
+          <div class="geo-box">
+            <svg viewBox="0 0 220 125">
+              <line x1="20" y1="95" x2="200" y2="95" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="110" y1="95" x2="155" y2="25" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 135 95 A 25 25 0 0 0 123 74" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="2.5" class="geo-pulse"/>
+              <path d="M 123 74 A 25 25 0 0 0 85 95" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="2.5" class="geo-pulse"/>
+              <circle cx="110" cy="95" r="4.5" fill="#1e293b"/>
+              <text x="140" y="84" font-size="12" fill="#059669" font-weight="bold">60°</text>
+              <text x="65" y="78" font-size="12" fill="#d97706" font-weight="bold">120°</text>
+              <text x="55" y="116" font-size="11" fill="#475569" font-weight="bold">120° + 60° = 180° (રૈખિક જોડ)</text>
+            </svg>
+            <div class="geo-cap">પૂરકકોણ / રૈખિક જોડ = 180°</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-diagram-project" style="color:#10b981;"></i> ૨. રેખાઓનો Z - F - C - X જાદુ &amp; ત્રિકોણ!</h3>
+        <ul>
+          <li><strong>X આકાર (અભિકોણ):</strong> સામસામેના ખૂણા હંમેશા <strong>સરખા</strong> હોય.</li>
+          <li><strong>Z આકાર (અંતઃયુગ્મકોણ) &amp; F આકાર (અનુકોણ):</strong> ખૂણા હંમેશા <strong>સરખા</strong> હોય!</li>
+          <li><strong>C / U આકાર (એક જ બાજુના અંતઃકોણ):</strong> બંનેનો સરવાળો <strong>180°</strong> થાય.</li>
+          <li><strong>ત્રિકોણ &amp; બહુકોણ:</strong> ત્રિકોણના ૩ ખૂણા = <strong>180°</strong> | બહિષ્કોણ = <strong>અંદરના દૂરના બે ખૂણાનો સરવાળો</strong> | n બાજુના બહુકોણના અંતઃકોણોનો સરવાળો = <code>(n - 2) × 180°</code>.</li>
+        </ul>
+        <div class="geo-grid">
+          <div class="geo-box">
+            <svg viewBox="0 0 220 125">
+              <line x1="20" y1="30" x2="200" y2="30" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="20" y1="95" x2="200" y2="95" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="150" y1="10" x2="70" y2="115" stroke="#94a3b8" stroke-width="2.5"/>
+              <polyline points="60,30 135,30 85,95 165,95" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" class="geo-z-path"/>
+              <circle cx="115" cy="40" r="8" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="2" class="geo-pulse"/>
+              <circle cx="105" cy="85" r="8" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="2" class="geo-pulse"/>
+              <text x="148" y="24" font-size="11" fill="#0f172a" font-weight="bold">l₁ ∥ l₂</text>
+              <text x="15" y="65" font-size="12" fill="#d97706" font-weight="bold">Z = સરખા!</text>
+            </svg>
+            <div class="geo-cap">સમાંતર રેખામાં Z (અંતઃયુગ્મકોણ)</div>
+          </div>
+          <div class="geo-box">
+            <svg viewBox="0 0 220 125">
+              <polygon points="35,95 135,95 85,22" fill="rgba(59,130,246,0.12)" stroke="#2563eb" stroke-width="3"/>
+              <line x1="135" y1="95" x2="195" y2="95" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 122 76 A 22 22 0 0 1 157 95" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="2.5" class="geo-pulse"/>
+              <text x="48" y="88" font-size="11" fill="#1d4ed8" font-weight="bold">A</text>
+              <text x="80" y="42" font-size="11" fill="#1d4ed8" font-weight="bold">B</text>
+              <text x="145" y="75" font-size="11" fill="#dc2626" font-weight="bold">A + B</text>
+              <text x="45" y="116" font-size="11" fill="#475569" font-weight="bold">બહિષ્કોણ = અંદરના બેનો સરવાળો</text>
+            </svg>
+            <div class="geo-cap">ત્રિકોણના બહિષ્કોણનો જાદુ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-circle-dot" style="color:#8b5cf6;"></i> ૩. વર્તુળના VIP પ્રમેયો (TET ફેવરિટ!)</h3>
+        <ul>
+          <li><strong>અર્ધવર્તુળમાં ખૂણો:</strong> વ્યાસ પર બનેલો ખૂણો હંમેશા <strong>90° (કાટખૂણો)</strong> હોય!</li>
+          <li><strong>કેન્દ્રનો પ્રમેય:</strong> કેન્દ્ર આગળનો ખૂણો વર્તુળ પરના ખૂણાથી <strong>બમણો (2x)</strong> હોય!</li>
+          <li><strong>સ્પર્શક (Tangent):</strong> સ્પર્શક અને ત્રિજ્યા વચ્ચે હંમેશા <strong>90°</strong> નો ખૂણો બને.</li>
+          <li><strong>ચક્રીય ચતુષ્કોણ:</strong> સામસામેના ખૂણાઓનો સરવાળો હંમેશા <strong>180°</strong> થાય.</li>
+        </ul>
+        <div class="geo-grid">
+          <div class="geo-box">
+            <svg viewBox="0 0 220 125">
+              <circle cx="110" cy="65" r="48" fill="rgba(139,92,246,0.06)" stroke="#8b5cf6" stroke-width="3" class="geo-circle-draw"/>
+              <line x1="62" y1="65" x2="158" y2="65" stroke="#0f172a" stroke-width="2.5"/>
+              <polyline points="62,65 110,17 158,65" fill="none" stroke="#10b981" stroke-width="2.5"/>
+              <rect x="103" y="24" width="10" height="10" transform="rotate(45 110 24)" fill="none" stroke="#ef4444" stroke-width="2" class="geo-glow"/>
+              <circle cx="110" cy="65" r="3.5" fill="#0f172a"/>
+              <text x="100" y="45" font-size="11" fill="#ef4444" font-weight="bold">90°</text>
+              <text x="95" y="80" font-size="10" fill="#475569" font-weight="bold">વ્યાસ (d)</text>
+            </svg>
+            <div class="geo-cap">અર્ધવર્તુળમાં અંતર્ગત ખૂણો = 90°</div>
+          </div>
+          <div class="geo-box">
+            <svg viewBox="0 0 220 125">
+              <circle cx="110" cy="62" r="46" fill="rgba(245,158,11,0.07)" stroke="#f59e0b" stroke-width="2.5"/>
+              <polyline points="74,90 110,62 146,90" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+              <polyline points="74,90 110,16 146,90" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4 2"/>
+              <circle cx="110" cy="62" r="4" fill="#ef4444"/>
+              <text x="100" y="84" font-size="12" fill="#dc2626" font-weight="bold" class="geo-pulse">2x</text>
+              <text x="105" y="38" font-size="12" fill="#2563eb" font-weight="bold">x</text>
+            </svg>
+            <div class="geo-cap">કેન્દ્રનો ખૂણો (2x) = વર્તુળ પરથી બમણો</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-18" data-level="18">
+      <div class="level-header" onclick="toggleSection(18)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 18</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="18" onchange="toggleRead(18, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ઘનફળ અને પૃષ્ઠફળ: 3D આકારોની જાદુઈ દુનિયા!</h2>
+          <p class="level-subtitle">એનિમેટેડ 3D આકૃતિઓ સાથે ઘન, લંબઘન, નળાકાર, શંકુ અને ગોળાના શોર્ટકટ્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 18">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-18">
+        <style>
+        .v3d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
+        .v3d-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .v3d-box svg { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
+        .v3d-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes v3dFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        @keyframes v3dFill { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(0.95); } }
+        @keyframes v3dPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+        @keyframes v3dDash { to { stroke-dashoffset: -24; } }
+        .v3d-float { animation: v3dFloat 3s ease-in-out infinite; }
+        .v3d-water { transform-origin: 100px 102px; animation: v3dFill 3.5s ease-in-out infinite; }
+        .v3d-pulse { animation: v3dPulse 2.2s ease-in-out infinite; }
+        .v3d-dash { stroke-dasharray: 4 4; animation: v3dDash 1.5s linear infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-cube" style="color:#f59e0b;"></i> ૧. ઘન (Cube) અને લંબઘન (Cuboid)</h3>
+        <ul>
+          <li><strong>પાયાની ઓળખ:</strong> ઘન અને લંબઘન બંનેને <strong>6 સપાટી</strong>, <strong>12 ધાર</strong> અને <strong>8 શિરોબિંદુ (ખૂણા)</strong> હોય!</li>
+          <li><strong>ઘન (બાજુ = a):</strong> ઘનફળ = <code>a³</code> | કુલ પૃષ્ઠફળ = <code>6a²</code> | વિકર્ણ = <code>√3 × a</code>.</li>
+          <li><strong>લંબઘન (l, b, h):</strong> ઘનફળ = <code>l × b × h</code> | કુલ પૃષ્ઠફળ = <code>2(lb + bh + hl)</code> | સૌથી લાંબો વાંસ (વિકર્ણ) = <code>√(l² + b² + h²)</code>.</li>
+          <li><strong>ખાસ યાદ રાખો:</strong> <code>1 ઘન મીટર (1 m³) = 1000 લિટર પાણી</code>.</li>
+        </ul>
+        <div class="v3d-grid">
+          <div class="v3d-box">
+            <svg viewBox="0 0 200 125">
+              <g class="v3d-float">
+                <polygon points="75,35 135,35 135,95 75,95" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2.5"/>
+                <polygon points="55,55 115,55 115,115 55,115" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="2.8"/>
+                <line x1="55" y1="55" x2="75" y2="35" stroke="#d97706" stroke-width="2.5"/>
+                <line x1="115" y1="55" x2="135" y2="35" stroke="#d97706" stroke-width="2.5"/>
+                <line x1="115" y1="115" x2="135" y2="95" stroke="#d97706" stroke-width="2.5"/>
+                <line x1="55" y1="115" x2="75" y2="95" stroke="#f59e0b" stroke-width="2" class="v3d-dash"/>
+                <text x="80" y="110" font-size="12" fill="#92400e" font-weight="bold">a</text>
+              </g>
+            </svg>
+            <div class="v3d-cap">ઘન (Cube): V = a³ | TSA = 6a²</div>
+          </div>
+          <div class="v3d-box">
+            <svg viewBox="0 0 200 125">
+              <g class="v3d-float">
+                <polygon points="60,30 165,30 165,85 60,85" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2.5"/>
+                <polygon points="35,55 140,55 140,110 35,110" fill="rgba(59,130,246,0.2)" stroke="#2563eb" stroke-width="2.8"/>
+                <line x1="35" y1="55" x2="60" y2="30" stroke="#2563eb" stroke-width="2.5"/>
+                <line x1="140" y1="55" x2="165" y2="30" stroke="#2563eb" stroke-width="2.5"/>
+                <line x1="140" y1="110" x2="165" y2="85" stroke="#2563eb" stroke-width="2.5"/>
+                <line x1="35" y1="110" x2="165" y2="30" stroke="#ef4444" stroke-width="2.2" class="v3d-dash"/>
+                <text x="82" y="122" font-size="11" fill="#1e40af" font-weight="bold">l</text>
+                <text x="22" y="86" font-size="11" fill="#1e40af" font-weight="bold">h</text>
+                <text x="157" y="102" font-size="11" fill="#1e40af" font-weight="bold">b</text>
+              </g>
+            </svg>
+            <div class="v3d-cap">લંબઘન: V = l×b×h (લાલ = વિકર્ણ)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-shapes" style="color:#10b981;"></i> ૨. નળાકાર, શંકુ અને ગોળો (જાદુઈ સંબંધ!)</h3>
+        <ul>
+          <li><strong>નળાકાર (Cylinder):</strong> ઘનફળ = <code>πr²h</code> | વક્રસપાટી = <code>2πrh</code>. (r=7 હોય તો πr² = <strong>154</strong> અને 2πr = <strong>44</strong> સીધા મૂકી દો!).</li>
+          <li><strong>શંકુ (Cone):</strong> ઘનફળ = <code>1/3 × πr²h</code> (નળાકારના ત્રીજા ભાગનું!). ત્રાસી ઊંચાઈ <code>l = √(r² + h²)</code>.</li>
+          <li><strong>ગોળો (Sphere):</strong> ઘનફળ = <code>4/3 × πr³</code> | પૃષ્ઠફળ = <code>4πr²</code>. (નક્કર અર્ધગોળાનું કુલ પૃષ્ઠફળ = <code>3πr²</code>).</li>
+          <li><strong>ઓગાળવાની ટ્રિક:</strong> એક આકાર ઓગાળીને બીજો આકાર બનાવો ત્યારે <strong>ઘનફળ હંમેશા સરખું જ રહે!</strong> <code>નાના ટુકડાની સંખ્યા = મોટું ઘનફળ ÷ નાનું ઘનફળ</code>.</li>
+        </ul>
+        <div class="v3d-grid">
+          <div class="v3d-box">
+            <svg viewBox="0 0 200 125">
+              <rect x="65" y="32" width="70" height="70" fill="rgba(16,185,129,0.28)" class="v3d-water"/>
+              <ellipse cx="100" cy="30" rx="35" ry="12" fill="rgba(16,185,129,0.12)" stroke="#059669" stroke-width="2.5"/>
+              <path d="M 65 30 L 65 100 A 35 12 0 0 0 135 100 L 135 30" fill="none" stroke="#059669" stroke-width="2.5"/>
+              <line x1="100" y1="30" x2="135" y2="30" stroke="#ef4444" stroke-width="2"/>
+              <text x="114" y="25" font-size="11" fill="#dc2626" font-weight="bold">r</text>
+              <text x="142" y="70" font-size="11" fill="#047857" font-weight="bold">h</text>
+            </svg>
+            <div class="v3d-cap">નળાકાર: V = πr²h</div>
+          </div>
+          <div class="v3d-box">
+            <svg viewBox="0 0 200 125">
+              <polygon points="100,16 62,98 138,98" fill="rgba(139,92,246,0.14)" stroke="#7c3aed" stroke-width="2.5"/>
+              <ellipse cx="100" cy="98" rx="38" ry="11" fill="rgba(139,92,246,0.22)" stroke="#7c3aed" stroke-width="2.5"/>
+              <line x1="100" y1="16" x2="100" y2="98" stroke="#ef4444" stroke-width="2" class="v3d-dash"/>
+              <line x1="100" y1="98" x2="138" y2="98" stroke="#2563eb" stroke-width="2"/>
+              <text x="104" y="65" font-size="11" fill="#dc2626" font-weight="bold">h</text>
+              <text x="118" y="94" font-size="11" fill="#1d4ed8" font-weight="bold">r</text>
+              <text x="126" y="55" font-size="11" fill="#6d28d9" font-weight="bold">l</text>
+            </svg>
+            <div class="v3d-cap">શંકુ: V = ⅓ πr²h</div>
+          </div>
+          <div class="v3d-box">
+            <svg viewBox="0 0 200 125">
+              <circle cx="100" cy="62" r="44" fill="rgba(239,68,68,0.12)" stroke="#dc2626" stroke-width="2.8" class="v3d-float"/>
+              <ellipse cx="100" cy="62" rx="44" ry="14" fill="none" stroke="#ef4444" stroke-width="2" class="v3d-dash"/>
+              <line x1="100" y1="62" x2="144" y2="62" stroke="#1e293b" stroke-width="2.2"/>
+              <circle cx="100" cy="62" r="3.5" fill="#1e293b"/>
+              <text x="118" y="57" font-size="12" fill="#0f172a" font-weight="bold">r</text>
+            </svg>
+            <div class="v3d-cap">ગોળો: V = ⁴⁄₃ πr³ | TSA = 4πr²</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-19" data-level="19">
+      <div class="level-header" onclick="toggleSection(19)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 19</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="19" onchange="toggleRead(19, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ચતુષ્કોણનો પરિવાર: ૬ ભાઈઓ અને તેમના જાદુઈ વિકર્ણો!</h2>
+          <p class="level-subtitle">એનિમેટેડ આકૃતિઓ સાથે ચોરસ, લંબચોરસ, સમબાજુ, સમાંતરબાજુ, સમલંબ અને પતંગાકાર</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 19">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-19">
+        <style>
+        .quad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-top: 12px; }
+        .quad-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .quad-box svg { width: 100%; max-width: 185px; height: auto; display: block; margin: 0 auto; }
+        .quad-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes qDash { to { stroke-dashoffset: -24; } }
+        @keyframes qPulse { 0%, 100% { opacity: 0.45; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.06); } }
+        @keyframes qFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        .q-diag { stroke-dasharray: 5 4; animation: qDash 1.6s linear infinite; }
+        .q-pulse { transform-box: fill-box; transform-origin: center; animation: qPulse 2s ease-in-out infinite; }
+        .q-float { animation: qFloat 3s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-shapes" style="color:#f59e0b;"></i> ૧. ચતુષ્કોણના VIP સભ્યો (એનિમેટેડ દર્શન!)</h3>
+        <ul>
+          <li><strong>પાયાનો નિયમ:</strong> કોઈ પણ ચતુષ્કોણના <strong>ચારેય અંતઃકોણોનો સરવાળો = 360°</strong> અને <strong>ચારેય બહિષ્કોણોનો સરવાળો પણ = 360°</strong>!</li>
+          <li><strong>ચોરસ (Square):</strong> ચારેય બાજુ સરખી, ચારેય ખૂણા 90°, વિકર્ણો <strong>સરખા</strong> અને <strong>કાટખૂણે દુભાગે</strong>! (આ પરિવારનો 'ઓલરાઉન્ડર' છે!).</li>
+          <li><strong>લંબચોરસ (Rectangle):</strong> સામસામેની બાજુ સરખી, ચારેય ખૂણા 90°, વિકર્ણો <strong>સરખા</strong> હોય (પણ કાટખૂણે ન દુભાગે).</li>
+          <li><strong>સમાંતરબાજુ (Parallelogram):</strong> સામસામેની બાજુ સરખી-સમાંતર, સામસામેના ખૂણા સરખા અને પાસપાસેના ખૂણાનો સરવાળો <strong>180°</strong>!</li>
+        </ul>
+        <div class="quad-grid">
+          <div class="quad-box">
+            <svg viewBox="0 0 180 115">
+              <g class="q-float">
+                <rect x="48" y="16" width="84" height="84" fill="rgba(59,130,246,0.12)" stroke="#2563eb" stroke-width="2.8"/>
+                <line x1="48" y1="16" x2="132" y2="100" stroke="#ef4444" stroke-width="2" class="q-diag"/>
+                <line x1="132" y1="16" x2="48" y2="100" stroke="#ef4444" stroke-width="2" class="q-diag"/>
+                <rect x="85" y="53" width="10" height="10" transform="rotate(45 90 58)" fill="none" stroke="#10b981" stroke-width="2" class="q-pulse"/>
+                <text x="80" y="12" font-size="10" fill="#1d4ed8" font-weight="bold">a = a</text>
+              </g>
+            </svg>
+            <div class="quad-cap">ચોરસ: વિકર્ણો સરખા + 90°</div>
+          </div>
+          <div class="quad-box">
+            <svg viewBox="0 0 180 115">
+              <g class="q-float">
+                <polygon points="42,22 152,22 132,94 22,94" fill="rgba(16,185,129,0.12)" stroke="#059669" stroke-width="2.8"/>
+                <line x1="42" y1="22" x2="132" y2="94" stroke="#f59e0b" stroke-width="2" class="q-diag"/>
+                <line x1="152" y1="22" x2="22" y2="94" stroke="#f59e0b" stroke-width="2" class="q-diag"/>
+                <text x="38" y="86" font-size="11" fill="#047857" font-weight="bold">x</text>
+                <text x="128" y="38" font-size="11" fill="#047857" font-weight="bold">x</text>
+              </g>
+            </svg>
+            <div class="quad-cap">સમાંતરબાજુ: ક્ષેત્રફળ = પાયો × વેધ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-diamond" style="color:#8b5cf6;"></i> ૨. સમબાજુ, સમલંબ અને પતંગાકાર (ખાસ સૂત્રો!)</h3>
+        <ul>
+          <li><strong>સમબાજુ (Rhombus):</strong> ચારેય બાજુ સરખી, વિકર્ણો <strong>કાટખૂણે (90°) દુભાગે</strong>! ક્ષેત્રફળ = <code>1/2 × d₁ × d₂</code>.</li>
+          <li><strong>સમલંબ (Trapezium):</strong> સામસામેની બાજુની <strong>માત્ર ૧ જ જોડ સમાંતર</strong> હોય! ક્ષેત્રફળ = <code>1/2 × (a + b) × h</code>.</li>
+          <li><strong>પતંગાકાર (Kite):</strong> પાસપાસેની બાજુની ૨ જોડ સરખી હોય અને વિકર્ણો <strong>કાટખૂણે (90°)</strong> છેદે!</li>
+          <li><strong>TET ગોલ્ડન લાઇન:</strong> દરેક <strong>ચોરસ</strong> એ લંબચોરસ અને સમબાજુ બંને છે, પણ દરેક લંબચોરસ એ ચોરસ <strong>નથી</strong>!</li>
+        </ul>
+        <div class="quad-grid">
+          <div class="quad-box">
+            <svg viewBox="0 0 180 115">
+              <g class="q-float">
+                <polygon points="90,12 152,58 90,104 28,58" fill="rgba(139,92,246,0.14)" stroke="#7c3aed" stroke-width="2.8"/>
+                <line x1="90" y1="12" x2="90" y2="104" stroke="#ef4444" stroke-width="2" class="q-diag"/>
+                <line x1="28" y1="58" x2="152" y2="58" stroke="#ef4444" stroke-width="2" class="q-diag"/>
+                <rect x="90" y="48" width="10" height="10" fill="none" stroke="#10b981" stroke-width="2" class="q-pulse"/>
+                <text x="103" y="45" font-size="10" fill="#059669" font-weight="bold">90°</text>
+              </g>
+            </svg>
+            <div class="quad-cap">સમબાજુ: ½ × d₁ × d₂</div>
+          </div>
+          <div class="quad-box">
+            <svg viewBox="0 0 180 115">
+              <g class="q-float">
+                <polygon points="55,22 125,22 155,94 25,94" fill="rgba(245,158,11,0.14)" stroke="#d97706" stroke-width="2.8"/>
+                <line x1="55" y1="22" x2="55" y2="94" stroke="#ef4444" stroke-width="2" class="q-diag"/>
+                <text x="86" y="17" font-size="11" fill="#b45309" font-weight="bold">a</text>
+                <text x="86" y="108" font-size="11" fill="#b45309" font-weight="bold">b</text>
+                <text x="60" y="64" font-size="11" fill="#dc2626" font-weight="bold">h</text>
+              </g>
+            </svg>
+            <div class="quad-cap">સમલંબ: ½ × (a + b) × h</div>
+          </div>
+          <div class="quad-box">
+            <svg viewBox="0 0 180 115">
+              <g class="q-float">
+                <polygon points="90,10 135,44 90,106 45,44" fill="rgba(239,68,68,0.12)" stroke="#dc2626" stroke-width="2.8"/>
+                <line x1="90" y1="10" x2="90" y2="106" stroke="#2563eb" stroke-width="2" class="q-diag"/>
+                <line x1="45" y1="44" x2="135" y2="44" stroke="#2563eb" stroke-width="2" class="q-diag"/>
+                <rect x="90" y="35" width="9" height="9" fill="none" stroke="#10b981" stroke-width="2" class="q-pulse"/>
+              </g>
+            </svg>
+            <div class="quad-cap">પતંગાકાર: વિકર્ણો 90° પર છેદે</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-20" data-level="20">
+      <div class="level-header" onclick="toggleSection(20)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 20</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="20" onchange="toggleRead(20, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">આંકડાશાસ્ત્ર અને સંભાવના: ગ્રાન્ડ ફિનાલે!</h2>
+          <p class="level-subtitle">મધ્યક, મધ્યસ્થ, બહુલકનું જાદુઈ સૂત્ર અને સિક્કા, પાસા તથા પત્તાની સંભાવના</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 20">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-20">
+        <style>
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-top: 12px; }
+        .stat-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .stat-box svg { width: 100%; max-width: 185px; height: auto; display: block; margin: 0 auto; }
+        .stat-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes barGrow { 0%, 100% { transform: scaleY(0.6); } 50% { transform: scaleY(1); } }
+        @keyframes coinFlip { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.15); } }
+        @keyframes diceRoll { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(15deg) translateY(-6px); } }
+        .s-bar { transform-box: fill-box; transform-origin: bottom; animation: barGrow 2.6s ease-in-out infinite; }
+        .s-bar2 { transform-box: fill-box; transform-origin: bottom; animation: barGrow 2.6s ease-in-out 0.4s infinite; }
+        .s-bar3 { transform-box: fill-box; transform-origin: bottom; animation: barGrow 2.6s ease-in-out 0.8s infinite; }
+        .s-coin { transform-box: fill-box; transform-origin: center; animation: coinFlip 2.2s ease-in-out infinite; }
+        .s-dice { transform-box: fill-box; transform-origin: center; animation: diceRoll 2.4s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-chart-column" style="color:#f59e0b;"></i> ૧. આંકડાશાસ્ત્રના ૩ ભાઈઓ + વિસ્તાર</h3>
+        <ul>
+          <li><strong>મધ્યક (Mean - x̄):</strong> એટલે આપણી <strong>સરેરાશ</strong> (બધાનો સરવાળો ÷ કુલ સંખ્યા).</li>
+          <li><strong>મધ્યસ્થ (Median - M):</strong> સંખ્યાઓને પહેલાં <strong>ચઢતા ક્રમમાં</strong> ગોઠવો, પછી જે <strong>બરાબર વચ્ચે</strong> આવે તે મધ્યસ્થ!</li>
+          <li><strong>બહુલક (Mode - Z):</strong> જે સંખ્યા સૌથી <strong>વધુ વખત</strong> દેખાય (હીરો નંબર)!</li>
+          <li><strong>વિસ્તાર (Range):</strong> <code>સૌથી મોટી સંખ્યા - સૌથી નાની સંખ્યા</code>.</li>
+          <li><strong>TET ગોલ્ડન સૂત્ર:</strong> <code>બહુલક (Z) = 3 × મધ્યસ્થ (M) - 2 × મધ્યક (x̄)</code>.</li>
+        </ul>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <svg viewBox="0 0 180 110">
+              <line x1="20" y1="92" x2="160" y2="92" stroke="#64748b" stroke-width="2.5"/>
+              <rect x="35" y="48" width="26" height="44" rx="4" fill="#3b82f6" class="s-bar"/>
+              <rect x="77" y="24" width="26" height="68" rx="4" fill="#f59e0b" class="s-bar2"/>
+              <rect x="119" y="56" width="26" height="36" rx="4" fill="#10b981" class="s-bar3"/>
+              <text x="41" y="106" font-size="10" fill="#1e40af" font-weight="bold">x̄</text>
+              <text x="84" y="106" font-size="10" fill="#b45309" font-weight="bold">Z (મોટો)</text>
+              <text x="126" y="106" font-size="10" fill="#047857" font-weight="bold">M</text>
+            </svg>
+            <div class="stat-cap">Z = 3M - 2x̄ (જાદુઈ સંબંધ!)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-dice" style="color:#8b5cf6;"></i> ૨. સંભાવના (Probability): 0 થી 1 ની રમત!</h3>
+        <ul>
+          <li><strong>સૂત્ર:</strong> <code>સંભાવના P(E) = સાનુકૂળ પરિણામો ÷ કુલ પરિણામો</code>.</li>
+          <li><strong>મર્યાદા:</strong> સંભાવના હંમેશા <strong>0 થી 1</strong> ની વચ્ચે જ હોય (ક્યારેય <strong>માઇનસ</strong> કે <strong>1 થી મોટી</strong> ન હોય!).</li>
+          <li><strong>ચોક્કસ ઘટના = 1</strong> | <strong>અશક્ય ઘટના = 0</strong> | <code>P(E) + P(Ē) = 1</code>.</li>
+          <li><strong>કુલ પરિણામોની ચાવી:</strong> 1 સિક્કો = <strong>2</strong> | 2 સિક્કા = <strong>4</strong> | 1 પાસો = <strong>6</strong> | 2 પાસા = <strong>36</strong> | પત્તા = <strong>52</strong> (26 લાલ, 26 કાળા, 12 ચિત્રવાળા, 4 એક્કા).</li>
+        </ul>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <svg viewBox="0 0 180 105">
+              <g class="s-coin">
+                <circle cx="90" cy="52" r="34" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+                <circle cx="90" cy="52" r="26" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="80" y="60" font-size="24" fill="#b45309" font-weight="bold">H</text>
+              </g>
+            </svg>
+            <div class="stat-cap">સિક્કો: H કે T (કુલ 2)</div>
+          </div>
+          <div class="stat-box">
+            <svg viewBox="0 0 180 105">
+              <g class="s-dice">
+                <rect x="60" y="22" width="60" height="60" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="3.5"/>
+                <circle cx="76" cy="38" r="4.5" fill="#6d28d9"/>
+                <circle cx="104" cy="38" r="4.5" fill="#6d28d9"/>
+                <circle cx="90" cy="52" r="4.5" fill="#ef4444"/>
+                <circle cx="76" cy="66" r="4.5" fill="#6d28d9"/>
+                <circle cx="104" cy="66" r="4.5" fill="#6d28d9"/>
+              </g>
+            </svg>
+            <div class="stat-cap">પાસો: 1 થી 6 (2 પાસા = 36)</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-21" data-level="21">
+      <div class="level-header" onclick="toggleSection(21)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 21</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="21" onchange="toggleRead(21, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">બીજગણિત અને સમીકરણ: 'x' ને શોધવાનો જાદુ!</h2>
+          <p class="level-subtitle">સમીકરણનું ત્રાજવું, નિત્યસમ અને x + 1/x ની ૨ સેકન્ડવાળી શોર્ટકટ ટ્રિક્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 21">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-21">
+        <style>
+        .alg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+        .alg-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .alg-box svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+        .alg-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes algTilt { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+        @keyframes algGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+        .alg-beam { transform-origin: 110px 45px; animation: algTilt 3.2s ease-in-out infinite; }
+        .alg-glow { animation: algGlow 2s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-scale-balanced" style="color:#f59e0b;"></i> ૧. સમીકરણ એટલે ત્રાજવું (બંને પલ્લા સરખા!)</h3>
+        <ul>
+          <li><strong>પક્ષાંતરનો નિયમ:</strong> બરાબર (<code>=</code>) ની બીજી બાજુ સંખ્યા કૂદીને જાય, ત્યારે તેની નિશાની બદલાઈ જાય! <strong>(+) નું (-)</strong>, <strong>(-) નું (+)</strong>, <strong>(×) નું (÷)</strong> અને <strong>(÷) નું (×)</strong> થઈ જાય.</li>
+          <li><strong>x + y અને x - y ની ટ્રિક:</strong> જો <code>x + y = A</code> અને <code>x - y = B</code> હોય, તો મોટી સંખ્યા <code>x = (A + B) ÷ 2</code> અને નાની સંખ્યા <code>y = (A - B) ÷ 2</code>!</li>
+        </ul>
+        <div class="alg-grid">
+          <div class="alg-box">
+            <svg viewBox="0 0 220 115">
+              <polygon points="100,100 120,100 110,45" fill="#64748b"/>
+              <rect x="82" y="100" width="56" height="8" rx="4" fill="#334155"/>
+              <g class="alg-beam">
+                <line x1="35" y1="45" x2="185" y2="45" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <line x1="45" y1="45" x2="45" y2="72" stroke="#94a3b8" stroke-width="2"/>
+                <line x1="175" y1="45" x2="175" y2="72" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="20" y="65" width="52" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="30" y="81" font-size="11" fill="#1e40af" font-weight="bold">x + 5</text>
+                <rect x="148" y="65" width="52" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                <text x="166" y="81" font-size="12" fill="#b45309" font-weight="bold">12</text>
+              </g>
+              <circle cx="110" cy="45" r="5" fill="#ef4444" class="alg-glow"/>
+            </svg>
+            <div class="alg-cap">x + 5 = 12 → એટલે x = 7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> ૨. VIP નિત્યસમ અને x + 1/x નો જાદુ!</h3>
+        <ul>
+          <li><strong>૩ સુપર સૂત્રો:</strong> <code>(a + b)² = a² + 2ab + b²</code> | <code>(a - b)² = a² - 2ab + b²</code> | <code>a² - b² = (a - b)(a + b)</code>.</li>
+          <li><strong>x + 1/x = k (વર્ગ ટ્રિક):</strong> જો <code>x + 1/x = k</code> હોય, તો <code>x² + 1/x² = k² - 2</code>! (અને વચ્ચે માઇનસ <code>x - 1/x = k</code> હોય, તો <code>k² + 2</code>!).</li>
+          <li><strong>ઘન ટ્રિક:</strong> જો <code>x + 1/x = k</code> હોય, તો <code>x³ + 1/x³ = k³ - 3k</code>!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-22" data-level="22">
+      <div class="level-header" onclick="toggleSection(22)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 22</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="22" onchange="toggleRead(22, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ઉંમરના દાખલા: ટાઇમ મશીન અને ગુણોત્તરનો જાદુ!</h2>
+          <p class="level-subtitle">એનિમેટેડ ટાઇમલાઇન, તફાવતનો ગોલ્ડન નિયમ અને પિતા-પુત્રના શોર્ટકટ્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 22">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-22">
+        <style>
+        .age-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+        .age-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .age-box svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+        .age-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes ageMove { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(70px); } }
+        @keyframes agePulse { 0%, 100% { opacity: 0.45; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.08); } }
+        .age-dot { animation: ageMove 3.2s ease-in-out infinite; }
+        .age-pulse { transform-box: fill-box; transform-origin: center; animation: agePulse 2s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-clock-rotate-left" style="color:#f59e0b;"></i> ૧. ઉંમરના દાખલાના ૩ ગોલ્ડન નિયમો</h3>
+        <ul>
+          <li><strong>તફાવત ક્યારેય બદલાતો નથી:</strong> આજે પિતા પુત્ર કરતાં 25 વર્ષ મોટા હોય, તો 10 વર્ષ પહેલાં પણ 25 વર્ષ મોટા હતા અને 50 વર્ષ પછી પણ <strong>25 વર્ષ જ</strong> મોટા રહેશે!</li>
+          <li><strong>ટાઇમ મશીન ટ્રિક:</strong> '5 વર્ષ પહેલાં' અને '5 વર્ષ પછી' વચ્ચે કુલ અંતર = <code>5 + 5 = 10 વર્ષ</code> થાય!</li>
+          <li><strong>સરવાળાનો નિયમ:</strong> જો 2 વ્યક્તિની ઉંમરમાં 5 વર્ષ આગળ જઈએ, તો કુલ સરવાળો <strong>5 × 2 = 10 વર્ષ</strong> વધે! (બંનેની ઉંમર વધે!).</li>
+        </ul>
+        <div class="age-grid">
+          <div class="age-box">
+            <svg viewBox="0 0 240 95">
+              <line x1="25" y1="50" x2="215" y2="50" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="50" r="8" fill="#ef4444"/>
+              <circle cx="120" cy="50" r="10" fill="#2563eb" class="age-pulse"/>
+              <circle cx="200" cy="50" r="8" fill="#10b981"/>
+              <circle cx="85" cy="50" r="5" fill="#f59e0b" class="age-dot"/>
+              <text x="18" y="30" font-size="10" fill="#dc2626" font-weight="bold">-5 વર્ષ</text>
+              <text x="103" y="28" font-size="11" fill="#1d4ed8" font-weight="bold">હાલ (0)</text>
+              <text x="182" y="30" font-size="10" fill="#059669" font-weight="bold">+5 વર્ષ</text>
+              <text x="68" y="80" font-size="11" fill="#475569" font-weight="bold">કુલ ગેપ = 5 + 5 = 10 વર્ષ!</text>
+            </svg>
+            <div class="age-cap">ભૂતકાળ → વર્તમાન → ભવિષ્ય ટાઇમલાઇન</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> ૨. ગુણોત્તરની ૨ સેકન્ડવાળી સુપર ટ્રિક!</h3>
+        <ul>
+          <li><strong>સરખો વધારો:</strong> હાલનો ગુણોત્તર <code>2 : 3</code> અને 5 વર્ષ પછી <code>3 : 4</code> થાય → અહીં બંનેમાં <strong>+1 ભાગ</strong> વધ્યો! એટલે સીધું <code>1 ભાગ = 5 વર્ષ</code>.</li>
+          <li><strong>જો તફાવત સરખો ન હોય:</strong> તો બંને ગુણોત્તરનો આડો તફાવત સરખો કરી દો (જેમ કે <code>3 : 1</code> અને <code>2 : 1</code> માં બીજાને 2 વડે ગુણીને <code>4 : 2</code> બનાવી દો!). બસ, હવે <code>3 → 4 (+1 ભાગ)</code> સીધો જવાબ આપી દેશે!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-23" data-level="23">
+      <div class="level-header" onclick="toggleSection(23)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 23</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="23" onchange="toggleRead(23, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">ઘાત અને ઘાતાંક: પાવર બૂસ્ટરનો જાદુ!</h2>
+          <p class="level-subtitle">એનિમેટેડ આધાર-ઘાત, ઝીરો પાવરનો નિયમ અને માઇનસ ઘાતની શોર્ટકટ ટ્રિક્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 23">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-23">
+        <style>
+        .pow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+        .pow-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .pow-box svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+        .pow-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes powJump { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.12); } }
+        @keyframes powGlow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+        .pow-exp { transform-box: fill-box; transform-origin: center; animation: powJump 2.2s ease-in-out infinite; }
+        .pow-glow { animation: powGlow 2s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> ૧. ઘાતાંકના ૫ સુપર-પાવર નિયમો</h3>
+        <ul>
+          <li><strong>ગુણાકારમાં સરવાળો:</strong> આધાર સરખો હોય તો ઘાતનો સરવાળો થાય → <code>aᵐ × aⁿ = aᵐ⁺ⁿ</code>.</li>
+          <li><strong>ભાગાકારમાં બાદબાકી:</strong> આધાર સરખો હોય તો ઘાતની બાદબાકી થાય → <code>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</code>.</li>
+          <li><strong>ઘાતની ઘાત (કૌંસ):</strong> બંને ઘાતનો સીધો ગુણાકાર કરો → <code>(aᵐ)ⁿ = aᵐˣⁿ</code>.</li>
+          <li><strong>ઝીરો પાવર જાદુ:</strong> કોઈ પણ શૂન્યેતર સંખ્યાની <strong>0 ઘાત</strong> હંમેશા <strong>1</strong> જ થાય! (દા.ત. <code>5⁰ = 1</code>, <code>999⁰ = 1</code>).</li>
+          <li><strong>માઇનસ ઘાતનો નિયમ:</strong> ઘાત માઇનસ હોય તો સંખ્યાને <strong>ઊંધી (વ્યસ્ત)</strong> કરી દો → <code>a⁻ⁿ = 1 / aⁿ</code> અને <code>(1/2)⁻³ = 2³ = 8</code>!</li>
+        </ul>
+        <div class="pow-grid">
+          <div class="pow-box">
+            <svg viewBox="0 0 220 105">
+              <rect x="45" y="32" width="52" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+              <text x="61" y="70" font-size="32" fill="#1e40af" font-weight="bold">2</text>
+              <g class="pow-exp">
+                <circle cx="112" cy="30" r="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+                <text x="105" y="37" font-size="20" fill="#b45309" font-weight="bold">3</text>
+              </g>
+              <text x="138" y="64" font-size="18" fill="#059669" font-weight="bold" class="pow-glow">= 8</text>
+              <text x="48" y="99" font-size="10" fill="#475569" font-weight="bold">આધાર (2) × 2 × 2</text>
+            </svg>
+            <div class="pow-cap">2³ એટલે 2 નો 3 વાર ગુણાકાર!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> ૨. પરીક્ષાની ૨ સેકન્ડવાળી સ્માર્ટ ટ્રિક્સ</h3>
+        <ul>
+          <li><strong>(-1) ની ઘાતનો નિયમ:</strong> <code>(-1)</code> ની <strong>બેકી ઘાત</strong> હોય તો જવાબ <strong>+1</strong>, અને <strong>એકી ઘાત</strong> હોય તો જવાબ <strong>-1</strong>!</li>
+          <li><strong>'અડધા' કરવાની ટ્રિક:</strong> <code>2⁵⁰</code> ના અડધા એટલે <code>2²⁵</code> નહીં! 2 વડે ભાગતા ઘાત માત્ર <strong>1 ઘટે</strong> → <code>2⁵⁰ ÷ 2¹ = 2⁴⁹</code>!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-24" data-level="24">
+      <div class="level-header" onclick="toggleSection(24)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 24</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="24" onchange="toggleRead(24, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">શ્રેણી અને પેટર્ન: જાસૂસ બનીને છુપાયેલો અંક શોધો!</h2>
+          <p class="level-subtitle">એનિમેટેડ જમ્પિંગ સીડી, તફાવતનો જાદુ, વર્ગ-ઘન શ્રેણી અને ફિબોનાકી પેટર્ન</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 24">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-24">
+        <style>
+        .ser-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+        .ser-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .ser-box svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+        .ser-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes serArc { 0% { stroke-dashoffset: 60; } 50%, 100% { stroke-dashoffset: 0; } }
+        @keyframes serPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+        .ser-arc { stroke-dasharray: 60; animation: serArc 2.8s ease-in-out infinite; }
+        .ser-q { transform-box: fill-box; transform-origin: center; animation: serPulse 1.8s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-magnifying-glass" style="color:#f59e0b;"></i> ૧. શ્રેણી ઉકેલવાની ૪ જાસૂસી ચાવીઓ</h3>
+        <ul>
+          <li><strong>ચાવી ૧ — તફાવતની સીડી:</strong> સંખ્યાઓ ધીમે-ધીમે વધે, તો તરત <strong>બાદબાકી (તફાવત)</strong> કાઢો! (દા.ત. +2, +4, +6, +8...).</li>
+          <li><strong>ચાવી ૨ — ગુણાકારનો કૂદકો:</strong> સંખ્યાઓ અચાનક બહુ મોટી થઈ જાય, તો <strong>ગુણાકાર (×)</strong> અથવા <strong>×2 + 1</strong> જેવી પેટર્ન હોય!</li>
+          <li><strong>ચાવી ૩ — વર્ગ-ઘનના પાડોશી:</strong> સંખ્યાઓ <code>n² ± 1</code> કે <code>n³ ± 1</code> ની આસપાસ હોય (જેમ કે 2, 5, 10, 17 → 1²+1, 2²+1, 3²+1, 4²+1).</li>
+          <li><strong>ચાવી ૪ — એકાંતરે (Alternating) શ્રેણી:</strong> સંખ્યાઓ ક્યારેક વધે ને ક્યારેક ઘટે, તો <strong>એક છોડીને એક</strong> સંખ્યાની બે અલગ શ્રેણી બનાવી દો!</li>
+        </ul>
+        <div class="ser-grid">
+          <div class="ser-box">
+            <svg viewBox="0 0 240 100">
+              <rect x="12" y="52" width="32" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="23" y="72" font-size="14" fill="#1e40af" font-weight="bold">4</text>
+              <rect x="64" y="52" width="32" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="75" y="72" font-size="14" fill="#1e40af" font-weight="bold">6</text>
+              <rect x="116" y="52" width="32" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="123" y="72" font-size="14" fill="#1e40af" font-weight="bold">10</text>
+              <g class="ser-q">
+                <rect x="174" y="50" width="38" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+                <text x="187" y="73" font-size="18" fill="#b45309" font-weight="bold">?</text>
+              </g>
+              <path d="M 28 50 Q 54 18 80 50" fill="none" stroke="#10b981" stroke-width="2.5" class="ser-arc"/>
+              <text x="45" y="28" font-size="11" fill="#059669" font-weight="bold">+2</text>
+              <path d="M 80 50 Q 106 18 132 50" fill="none" stroke="#10b981" stroke-width="2.5" class="ser-arc"/>
+              <text x="97" y="28" font-size="11" fill="#059669" font-weight="bold">+4</text>
+              <path d="M 132 50 Q 162 18 192 50" fill="none" stroke="#ef4444" stroke-width="2.5" class="ser-arc"/>
+              <text x="155" y="28" font-size="11" fill="#dc2626" font-weight="bold">+6</text>
+            </svg>
+            <div class="ser-cap">જમ્પિંગ સીડી: 10 + 6 = 16!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-star" style="color:#8b5cf6;"></i> ૨. પરીક્ષાની ૨ VIP શ્રેણીઓ</h3>
+        <ul>
+          <li><strong>અવિભાજ્ય સંખ્યા શ્રેણી:</strong> <code>2, 3, 5, 7, 11, 13, 17, 19...</code> (અહીં કોઈ તફાવત કામ ન કરે—સીધી અવિભાજ્ય સંખ્યાઓ ઓળખો!).</li>
+          <li><strong>ફિબોનાકી (સરવાળા) શ્રેણી:</strong> આગળની બે સંખ્યાનો સરવાળો = ત્રીજી સંખ્યા! (<code>1, 1, 2, 3, 5, 8, 13, 21...</code>).</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <section class="level-section" id="level-25" data-level="25">
+      <div class="level-header" onclick="toggleSection(25)">
+        <div class="level-header-left">
+          <div class="level-badge-row">
+            <span class="level-badge">લેવલ 25</span>
+            <label class="done-check" onclick="event.stopPropagation()">
+              <input type="checkbox" class="read-chk" data-lvl="25" onchange="toggleRead(25, this.checked)">
+              <span>વંચાઈ ગયું</span>
+            </label>
+          </div>
+          <h2 class="level-title">માપન અને એકમ રૂપાંતરણ: એકમની જાદુઈ સીડી!</h2>
+          <p class="level-subtitle">એનિમેટેડ સીડી ટ્રિક (કિમી થી મિમી), હેક્ટર, ગ્રોસ અને તાપમાનના શોર્ટકટ્સ</p>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Toggle level 25">
+          <i class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+      <div class="level-body" id="body-25">
+        <style>
+        .unit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+        .unit-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+        .unit-box svg { width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto; }
+        .unit-cap { font-size: 0.85rem; font-weight: 700; color: #334155; margin-top: 6px; }
+        @keyframes uHopDown { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(24px, 14px); } }
+        @keyframes uPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .u-ball { animation: uHopDown 2.2s ease-in-out infinite; }
+        .u-glow { animation: uPulse 2s ease-in-out infinite; }
+      </style>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-stairs" style="color:#f59e0b;"></i> ૧. જાદુઈ સીડી (ઉપરથી નીચે ×10, નીચેથી ઉપર ÷10!)</h3>
+        <ul>
+          <li><strong>ક્રમ યાદ રાખો:</strong> <strong>કિ</strong>લો → <strong>હે</strong>ક્ટો → <strong>ડે</strong>કા → <strong>મૂળ એકમ (મીટર/ગ્રામ/લિટર)</strong> → <strong>ડે</strong>સી → <strong>સે</strong>ન્ટી → <strong>મિ</strong>લી.</li>
+          <li><strong>નિયમ:</strong> મોટા એકમથી નાના એકમ તરફ (નીચે) ઊતરો તો દરેક પગથિયે <strong>×10</strong> કરો! નાનાથી મોટા તરફ (ઉપર) ચઢો તો <strong>÷10</strong> કરો!</li>
+        </ul>
+        <div class="unit-grid">
+          <div class="unit-box">
+            <svg viewBox="0 0 250 115">
+              <polyline points="20,25 65,25 65,45 110,45 110,65 155,65 155,85 205,85 205,105" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="42" cy="17" r="7" fill="#ef4444" class="u-ball"/>
+              <text x="24" y="20" font-size="10" fill="#1e40af" font-weight="bold">કિમી</text>
+              <text x="72" y="40" font-size="10" fill="#1e40af" font-weight="bold">હેક્ટો</text>
+              <text x="116" y="60" font-size="10" fill="#1e40af" font-weight="bold">ડેકા</text>
+              <text x="162" y="80" font-size="10" fill="#059669" font-weight="bold">મીટર</text>
+              <text x="135" y="22" font-size="11" fill="#dc2626" font-weight="bold" class="u-glow">નીચે ઊતરો = ×10 ↘</text>
+              <text x="18" y="98" font-size="11" fill="#059669" font-weight="bold" class="u-glow">↖ ઉપર ચઢો = ÷10</text>
+            </svg>
+            <div class="unit-cap">3 પગથિયાં નીચે = ×1000 (1 કિમી = 1000 મીટર)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-card">
+        <h3><i class="fa-solid fa-star" style="color:#10b981;"></i> ૨. TET/TAT ના VIP એકમો (પાક્કા યાદ રાખો!)</h3>
+        <ul>
+          <li><strong>વજન:</strong> 1 ક્વિન્ટલ = <strong>100 કિગ્રા</strong> | 1 મેટ્રિક ટન = <strong>1000 કિગ્રા</strong> (10 ક્વિન્ટલ).</li>
+          <li><strong>જમીન &amp; કદ:</strong> 1 હેક્ટર = <strong>10,000 ચો.મી</strong> | 1 લિટર = <strong>1000 ઘન સેમી (cm³)</strong>.</li>
+          <li><strong>ગણતરી:</strong> 1 ડઝન = <strong>12 નંગ</strong> | 1 ગ્રોસ = <strong>12 ડઝન = 144 નંગ</strong>.</li>
+          <li><strong>લંબાઈ &amp; તાપમાન:</strong> 1 ઇંચ = <strong>2.54 સેમી</strong> | 1 ફૂટ = <strong>12 ઇંચ</strong> | <code>0°C = 32°F</code> અને <strong>-40°</strong> પર સેલ્સિયસ અને ફેરનહીટ બંને સરખા થાય!</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+    
+    <div class="no-result" id="noResult">
+      <i class="fa-solid fa-face-meh" style="font-size:1.8rem; margin-bottom:8px; display:block;"></i>
+      તમારી શોધ મુજબ કોઈ ટોપિક મળ્યો નથી. બીજો શબ્દ લખીને પ્રયાસ કરો.
+    </div>
+  </main>
+
+  <button id="topBtn" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="ઉપર જાઓ">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    const STORAGE_KEY = 'maths_notes_read_levels_v1';
+    let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let fontScale = 1;
+    let allCollapsed = false;
+
+    function updateProgress() {
+      const count = readSet.size;
+      const pct = Math.round((count / 25) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `વંચાયેલા લેવલ: ${count} / 25 (${pct}%)`;
+      document.querySelectorAll('.lvl-pill').forEach(pill => {
+        const lvl = Number(pill.dataset.lvl);
+        pill.classList.toggle('is-done', readSet.has(lvl));
+      });
+    }
+
+    function toggleRead(lvl, isChecked) {
+      if (isChecked) readSet.add(lvl);
+      else readSet.delete(lvl);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet]));
+      updateProgress();
+    }
+
+    // Initialize saved checkboxes
+    document.querySelectorAll('.read-chk').forEach(chk => {
+      const lvl = Number(chk.dataset.lvl);
+      if (readSet.has(lvl)) chk.checked = true;
+    });
+    updateProgress();
+
+    function toggleSection(lvl) {
+      const sec = document.getElementById('level-' + lvl);
+      if (sec) sec.classList.toggle('collapsed');
+    }
+
+    function toggleAll() {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll('.level-section').forEach(sec => {
+        sec.classList.toggle('collapsed', allCollapsed);
+      });
+      const btn = document.getElementById('expandAllBtn');
+      btn.innerHTML = allCollapsed
+        ? '<i class="fa-solid fa-expand"></i> બધા ખોલો'
+        : '<i class="fa-solid fa-compress"></i> બધા બંધ';
+    }
+
+    function changeFont(delta) {
+      fontScale = Math.min(1.35, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const icon = document.getElementById('themeIcon');
+      icon.className = document.body.classList.contains('dark')
+        ? 'fa-solid fa-sun'
+        : 'fa-solid fa-moon';
+    }
+
+    // Jump dropdown
+    document.getElementById('jumpSelect').addEventListener('change', function() {
+      if (!this.value) return;
+      const target = document.getElementById(this.value);
+      if (target) {
+        target.classList.remove('collapsed');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      this.value = '';
+    });
+
+    // Also uncollapse when clicking a pill
+    document.querySelectorAll('.lvl-pill').forEach(pill => {
+      pill.addEventListener('click', function() {
+        const target = document.getElementById('level-' + this.dataset.lvl);
+        if (target) target.classList.remove('collapsed');
+      });
+    });
+
+    // Search filter
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.level-section').forEach(sec => {
+        const text = sec.textContent.toLowerCase();
+        const match = !q || text.includes(q);
+        sec.style.display = match ? '' : 'none';
+        if (match) {
+          visible++;
+          if (q) sec.classList.remove('collapsed');
+        }
+      });
+      document.getElementById('noResult').style.display = visible === 0 ? 'block' : 'none';
+    });
+
+    // Back to top button visibility
+    window.addEventListener('scroll', () => {
+      document.getElementById('topBtn').style.display = window.scrollY > 350 ? 'grid' : 'none';
+    });
+  </script>
+</body>
+</html>
